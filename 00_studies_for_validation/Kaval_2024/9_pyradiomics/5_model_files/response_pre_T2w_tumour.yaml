@@ -1,0 +1,79 @@
+features: # model signature
+  original_shape_Maximum2DDiameterColumn:
+    table: [pre_T2w_tumour]
+
+  wavelet-LLH_firstorder_Skewness:
+    table: [pre_T2w_tumour]
+
+  log-sigma-4-0-mm-3D_glszm_SizeZoneNonUniformityNormalized:
+    table: [pre_T2w_tumour]
+    
+  wavelet-HLH_gldm_LargeDependenceHighGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+
+  original_shape_Flatness:
+    table: [pre_T2w_tumour]
+
+  log-sigma-3-0-mm-3D_glszm_SizeZoneNonUniformityNormalized:
+    table: [pre_T2w_tumour]
+
+  log-sigma-5-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    
+  wavelet-HHH_glszm_SizeZoneNonUniformityNormalized:
+    table: [pre_T2w_tumour]
+
+  log-sigma-2-0-mm-3D_gldm_LargeDependenceLowGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+
+  original_glcm_Idn:
+    table: [pre_T2w_tumour]
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_ypTypN
+outcome_var: [response_ypTypN]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+best result: 0.8456
+95%-CI: []
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 3mm-isotropic
+  image_normalisation: standardisation
+  binning_method: fbs
+  bins: 5
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [stat, morph, glszm, ngldm, glcm]
+  filters: [LoG, wavelet]
+  n_features: 10
+  feature_normalisation: z-score
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [classical (PyCaret)]
+  model_hyperparameter: not mentioned
+
+reference_model: LightGradientBoostedMachine
+
+models: 
+  LightGradientBoostedMachine:
+    study_result: 0.8456 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: lightgbm.LGBMClassifier
+    params:
+      random_state: 42

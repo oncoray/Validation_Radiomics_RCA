@@ -1,0 +1,58 @@
+best_model: NaiveBayesianNetwork
+metrics_score: 63.9
+models:
+  GradientBoosted:
+    AUC: 0.494
+    AUC_CI-95%:
+    - 0.385
+    - 0.603
+    AUPR: 0.381
+    AUPR_CI-95%:
+    - 0.272
+    - 0.506
+    AUPR_norm: 1.062
+    AUPR_norm_CI-95%:
+    - 0.85
+    - 1.35
+  KNearestNeighbors:
+    AUC: 0.488
+    AUC_CI-95%:
+    - 0.383
+    - 0.593
+    AUPR: 0.364
+    AUPR_CI-95%:
+    - 0.268
+    - 0.471
+    AUPR_norm: 1.012
+    AUPR_norm_CI-95%:
+    - 0.867
+    - 1.225
+  NaiveBayesianNetwork:
+    AUC: 0.567
+    AUC_CI-95%:
+    - 0.455
+    - 0.671
+    AUPR: 0.434
+    AUPR_CI-95%:
+    - 0.308
+    - 0.568
+    AUPR_norm: 1.209
+    AUPR_norm_CI-95%:
+    - 0.94
+    - 1.548
+  RandomForest:
+    AUC: 0.497
+    AUC_CI-95%:
+    - 0.393
+    - 0.598
+    AUPR: 0.381
+    AUPR_CI-95%:
+    - 0.274
+    - 0.495
+    AUPR_norm: 1.06
+    AUPR_norm_CI-95%:
+    - 0.861
+    - 1.325
+n_patients: 236
+positive_class_ratio: 0.36
+replicable_models: []

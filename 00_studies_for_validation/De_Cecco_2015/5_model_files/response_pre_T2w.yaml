@@ -1,0 +1,54 @@
+features: # model signature
+  log_s_4.0_ih_kurt_fbn_n32:
+    table: [pre_T2w]
+    coef: -1
+
+feature_normalisation: False # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+intercept: 0 # intercept of the model
+
+category: response
+task: classification
+endpoint: good_response
+best result: 0.907
+95%-CI: []
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: TexRAD
+  segmentation: tumor
+  dimension: largest_slice
+  resampling: null
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbn  # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 32 # same as used_binning_method
+  feature_families: [stat]
+  filters: [LoG]
+  n_features: 1
+  feature_normalisation: null
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [univariat]
+  model_hyperparameter: not needed
+
+reference_model: SingleFeature
+
+models: 
+  SingleFeature:
+    study_result: 0.907 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+      

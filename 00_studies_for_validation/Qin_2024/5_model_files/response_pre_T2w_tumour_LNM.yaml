@@ -1,0 +1,91 @@
+features: # model signature
+  wavelet_coif1_hlh_level_1_szm_sze_3d_fbsp_w25.0:
+    table: [pre_T2w_tumour]
+    coef: -0.0807
+  wavelet_coif1_hll_level_1_szm_z_perc_3d_fbsp_w25.0:
+    table: [pre_T2w_tumour]
+    coef: -0.0166
+  wavelet_coif1_hlh_level_1_szm_szhge_3d_fbsp_w25.0:
+    table: [pre_T2w_tumour]
+    coef: -0.0149
+  log_s_1.0_stat_skew:
+    table: [pre_T2w_tumour]
+    coef: -0.0099
+  wavelet_coif1_hll_level_1_ngl_ldlge_d1_a0.0_3d_fbsp_w25.0:
+    table: [pre_T2w_tumour]
+    coef: -0.0052
+  wavelet_coif1_lhl_level_1_szm_zsnu_norm_3d_fbsp_w25.0:
+    table: [pre_T2w_tumour]
+    coef: -0.0031
+  szm_zs_entr_3d_fbsp_w25.0:
+    table: [pre_T2w_tumour]
+    coef: 0.0066
+  log_s_2.0_rlm_lrlge_3d_avg_fbsp_w25.0:
+    table: [pre_T2w_tumour]
+    coef: 0.0161
+  wavelet_coif1_lll_level_1_szm_szlge_3d_fbsp_w25.0:
+    table: [pre_T2w_tumour]
+    coef: 0.0161
+  wavelet_coif1_hhl_level_1_stat_mean:
+    table: [pre_T2w_tumour]
+    coef: 0.0161
+  wavelet_coif1_hlh_level_1_stat_skew:
+    table: [pre_T2w_tumour]
+    coef: 0.0166
+  wavelet_coif1_lhh_level_1_stat_skew:
+    table: [pre_T2w_tumour]
+    coef: 0.0385
+  log_s_1.0_szm_zs_entr_3d_fbsp_w25.0:
+    table: [pre_T2w_tumour]
+    coef: 0.0497
+
+
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: LNM
+outcome_var: [LNM]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: lymph_node_metastases
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: standardisation
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [stat,glszm,glrlm,ngldm]
+  filters: [wavelet,LoG]
+  n_features: 13
+  feature_normalisation: z-score
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [spearman correlation,univariat analysis,LASSO]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.635 # documented performance in the study
+    95%_CI: [0.516,0.754]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+

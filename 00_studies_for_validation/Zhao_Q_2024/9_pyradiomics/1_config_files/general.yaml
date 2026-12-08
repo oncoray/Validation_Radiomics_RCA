@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1097/JS9.0000000000001916
+  observed_outcome: [dmfs]
+  study_name: Zhao_Q
+  test size: 91
+  test_type: internal
+  training_size: 211
+  year: 2024
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: not mentioned
+  dimension: 3D
+  feature_extraction_software: PyRadiomics
+  feature_families: [shape, first order, glcm, gldm, glrlm, glszm, ngtdm]
+  filters: [lbp,LoG,wavelet]
+  image_normalisation: Not mentioned
+  image_rescaling: not mentioned
+  num_or_size_bins: not mentioned
+  segmentation: [tumour]
+
+Models and results:
+  model_software: scikit-learn
+  models: [CoxRegression]
+  evaluation_metric: AUC
+  best result: 0.802
+  95%-CI: []
+  signature_feature_families: [first order, glcm, gldm, glszm, ngtdm]
+  signature_filters: [lbp_3D,LoG, wavelet]

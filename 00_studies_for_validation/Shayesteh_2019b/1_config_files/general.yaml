@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1016/j.ejmp.2019.03.013
+  observed_outcome: [response]
+  study_name: Shayesteh
+  test size: 45
+  test_type: internal
+  training_size: 53
+  year: 2019
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: fixed_bin_number
+  dimension: 3D
+  feature_extraction_software: imaging biomarker explorer
+  feature_families: [first order, ih, glcm, glrlm, ngtdm]
+  filters: [LoG]
+  image_normalisation: Standardization
+  image_rescaling: same voxel size
+  num_or_size_bins: 64
+  segmentation: [tumour]
+
+Models and results:
+  model_software: SPSS
+  models: [SVM,KNearestNeighbor,NeuralNetwork,BayesianNetwork]
+  evaluation_metric: AUC
+  best result: 0.88
+  95%-CI: []
+  signature_feature_families: [glcm]
+  signature_filters: [LoG]

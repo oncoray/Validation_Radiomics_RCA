@@ -1,0 +1,58 @@
+best_model: MultiLayerPerceptron
+metrics_score: 76.6
+models:
+  LogisticRegression:
+    AUC: 0.491
+    AUC_CI-95%:
+    - 0.333
+    - 0.639
+    AUPR: 0.168
+    AUPR_CI-95%:
+    - 0.087
+    - 0.272
+    AUPR_norm: 1.202
+    AUPR_norm_CI-95%:
+    - 0.802
+    - 1.967
+  MultiLayerPerceptron:
+    AUC: 0.558
+    AUC_CI-95%:
+    - 0.414
+    - 0.7
+    AUPR: 0.188
+    AUPR_CI-95%:
+    - 0.101
+    - 0.298
+    AUPR_norm: 1.34
+    AUPR_norm_CI-95%:
+    - 0.913
+    - 2.109
+  RandomForest:
+    AUC: 0.515
+    AUC_CI-95%:
+    - 0.354
+    - 0.659
+    AUPR: 0.174
+    AUPR_CI-95%:
+    - 0.091
+    - 0.287
+    AUPR_norm: 1.241
+    AUPR_norm_CI-95%:
+    - 0.822
+    - 2.013
+  SupportVectorMachine:
+    AUC: 0.488
+    AUC_CI-95%:
+    - 0.316
+    - 0.663
+    AUPR: 0.17
+    AUPR_CI-95%:
+    - 0.084
+    - 0.296
+    AUPR_norm: 1.214
+    AUPR_norm_CI-95%:
+    - 0.778
+    - 2.119
+n_patients: 233
+positive_class_ratio: 0.142
+replicable_models: []

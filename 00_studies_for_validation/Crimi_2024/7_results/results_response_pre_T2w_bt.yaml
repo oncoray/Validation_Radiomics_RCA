@@ -1,0 +1,45 @@
+best_model: SupportVectorMachine
+metrics_score: 76.3
+models:
+  KNearestNeighbors:
+    AUC: 0.513
+    AUC_CI-95%:
+    - 0.374
+    - 0.66
+    AUPR: 0.161
+    AUPR_CI-95%:
+    - 0.089
+    - 0.256
+    AUPR_norm: 1.147
+    AUPR_norm_CI-95%:
+    - 0.89
+    - 1.8
+  RandomForest:
+    AUC: 0.553
+    AUC_CI-95%:
+    - 0.401
+    - 0.699
+    AUPR: 0.185
+    AUPR_CI-95%:
+    - 0.099
+    - 0.294
+    AUPR_norm: 1.317
+    AUPR_norm_CI-95%:
+    - 0.894
+    - 2.085
+  SupportVectorMachine:
+    AUC: 0.572
+    AUC_CI-95%:
+    - 0.372
+    - 0.73
+    AUPR: 0.208
+    AUPR_CI-95%:
+    - 0.098
+    - 0.379
+    AUPR_norm: 1.494
+    AUPR_norm_CI-95%:
+    - 0.821
+    - 2.804
+n_patients: 233
+positive_class_ratio: 0.142
+replicable_models: []

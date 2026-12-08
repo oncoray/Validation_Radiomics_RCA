@@ -1,0 +1,45 @@
+best_model: SupportVectorMachine
+metrics_score: .nan
+models:
+  IdenticalModel:
+    AUC: 0.498
+    AUC_CI-95%:
+    - 0.384
+    - 0.618
+    AUPR: 0.207
+    AUPR_CI-95%:
+    - 0.12
+    - 0.342
+    AUPR_norm_CI-95%:
+    - 0.885
+    - 2.324
+    AUP_normalised: 1.418
+  LogisticRegression:
+    AUC: 0.475
+    AUC_CI-95%:
+    - 0.317
+    - 0.624
+    AUPR: 0.195
+    AUPR_CI-95%:
+    - 0.089
+    - 0.35
+    AUPR_norm: 1.342
+    AUPR_norm_CI-95%:
+    - 0.787
+    - 2.512
+  SupportVectorMachine:
+    AUC: 0.529
+    AUC_CI-95%:
+    - 0.356
+    - 0.7
+    AUPR: 0.254
+    AUPR_CI-95%:
+    - 0.108
+    - 0.436
+    AUPR_norm: 1.762
+    AUPR_norm_CI-95%:
+    - 0.871
+    - 3.294
+n_patients: 226
+positive_class_ratio: 0.146
+replicable_models: []

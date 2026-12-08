@@ -1,0 +1,80 @@
+features: # model signature
+  log_s_1.5_cm_corr_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+  log_s_1.5_cm_dissimilarity_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+  log_s_1.5_cm_sum_avg_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+  log_s_1.5_cm_auto_corr_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+  log_s_1.5_cm_inv_diff_mom_norm_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+  log_s_1.5_cm_contrast_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+  log_s_1.5_cm_clust_prom_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+  log_s_1.5_cm_inv_diff_norm_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+  log_s_1.5_cm_clust_tend_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+  log_s_1.5_cm_diff_var_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+  log_s_1.5_cm_inv_diff_mom_d1_3d_avg_fbn_n64:
+    table: [pre_T2w_rescaled]
+
+
+intercept: 0 # intercept of the model, actually not important
+feature_normalisation: z_score # Are features normalized before usage
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: good_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: IBEX
+  segmentation: tumor
+  dimension: 3D
+  resampling: null
+  image_normalisation: standardisation
+  binning_method: fbn
+  bins: 64
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [glcm]
+  filters: [LoG]
+  n_features: 11
+  feature_normalisation: null
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [Pearson Chi-Square X2 algorithm, univariate analysis]
+  model_hyperparameter: not mentioned
+
+reference_model: SupportVectorMachine
+
+models: 
+  KNearestNeighbors:
+    study_result: 0.83 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: sklearn.neighbors.KNeighborsClassifier
+    params:
+      n_neighbors: 5
+
+  SupportVectorMachine:
+    study_result: 0.88 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: sklearn.svm.SVC
+    params:
+      C: 1.0
+      probability: True
+      random_state: 42
+

@@ -1,0 +1,60 @@
+features: # model signature
+  ngl_dcnu_norm_d1_a0.0_3d_fbsp_w25.0:
+    table: [pre_T2w]  
+  szm_zsnu_norm_3d_fbsp_w25.0:
+    table: [pre_T2w] 
+  ngt_busyness_3d_fbsp_w25.0:
+    table: [pre_T2w]   
+  morph_sphericity:
+    table: [pre_T2w]
+  ngl_hde_d1_a0.0_3d_fbsp_w25.0:
+    table: [pre_T2w]
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: good_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: null
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [morph,glszm,ngldm,ngtdm]
+  filters: []
+  n_features: 5
+  feature_normalisation: z-score
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [univariat analysis, LASSO]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.89 # documented performance in the study
+    95%_CI: [0.78,1.0]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+

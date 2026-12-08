@@ -1,0 +1,124 @@
+features: # model signature
+  wavelet-HLH_firstorder_Range:
+    table: [pre_T2w]
+  wavelet-LHH_firstorder_Minimum:
+    table: [pre_T2w]
+  wavelet-LLH_firstorder_Minimum:
+    table: [pre_T2w]
+  wavelet-HLL_firstorder_Minimum:
+    table: [pre_T2w]
+  wavelet-HLH_firstorder_Maximum:
+    table: [pre_T2w]
+  wavelet-HLL_firstorder_10Percentile:
+    table: [pre_T2w]
+  wavelet-LLL_glszm_LowGrayLevelZoneEmphasis:
+    table: [pre_T2w]  
+  wavelet-LHH_glrlm_LowGrayLevelRunEmphasis:
+    table: [pre_T2w]  
+  wavelet-LHH_glrlm_HighGrayLevelRunEmphasis:
+    table: [pre_T2w]     
+  wavelet-HHL_glrlm_LowGrayLevelRunEmphasis:
+    table: [pre_T2w]  
+  wavelet-HHL_glrlm_HighGrayLevelRunEmphasis:
+    table: [pre_T2w]  
+  wavelet-HHH_firstorder_Variance:
+    table: [pre_T2w] 
+  wavelet-HLH_glszm_GrayLevelNonUniformity:
+    table: [pre_T2w]     
+  wavelet-LLH_glszm_GrayLevelNonUniformity:
+    table: [pre_T2w] 
+  wavelet-HHL_firstorder_Mean:
+    table: [pre_T2w]
+  original_firstorder_Minimum:    
+    table: [pre_T2w]
+  original_shape_VoxelVolume:
+    table: [pre_T2w]
+  original_shape_Elongation:
+    table: [pre_T2w]
+  original_glszm_ZoneEntropy:
+    table: [pre_T2w]
+  original_glrlm_LongRunHighGrayLevelEmphasis:
+    table: [pre_T2w] 
+  logarithm_glrlm_LongRunHighGrayLevelEmphasis:
+    table: [pre_T2w]
+  logarithm_glszm_ZoneEntropy:
+    table: [pre_T2w]
+  squareroot_glszm_ZoneEntropy:
+    table: [pre_T2w]       
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: good_response
+best result: 0.72
+95%-CI: [0.43,0.74]
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: not mentioned
+  image_normalisation: not mentioned
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [stat, morph, glszm, glrlm]
+  filters: [square root, logarithm, wavelet]
+  n_features: 23
+  feature_normalisation: null
+  robustness_test: null
+  variance_test: remove lower 0.8
+  redundancy_test:  [SelectKBest, L2]
+  model_hyperparameter: not mentioned
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.72 # documented performance in the study
+    95%_CI: [0.43,0.74]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      solver: lbfgs
+      random_state: 42
+
+  KNearestNeighbors:
+    study_result: 0.71 # documented performance in the study
+    95%_CI: [0.49,0.81]
+    type: simple
+    class: sklearn.neighbors.KNeighborsClassifier
+    params:
+      n_neighbors: 5
+
+  SupportVectorMachine:
+    study_result: 0.64 # documented performance in the study
+    95%_CI: [0.44,0.77]
+    type: simple
+    class: sklearn.svm.SVC
+    params:
+      random_state: 42
+      probability: True
+
+  GradientBoosted:
+    study_result: 0.64 # documented performance in the study
+    95%_CI: [0.48,0.80]
+    type: simple
+    class: sklearn.ensemble.GradientBoostingClassifier
+    params:
+      random_state: 42

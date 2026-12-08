@@ -1,0 +1,32 @@
+best_model: LogisticRegression
+metrics_score: 57.2
+models:
+  IdenticalModel:
+    AUC: 0.458
+    AUC_CI-95%:
+    - 0.321
+    - 0.593
+    AUPR: 0.116
+    AUPR_CI-95%:
+    - 0.064
+    - 0.179
+    AUPR_norm_CI-95%:
+    - 0.714
+    - 1.163
+    AUP_normalised: 0.925
+  LogisticRegression:
+    AUC: 0.485
+    AUC_CI-95%:
+    - 0.235
+    - 0.719
+    AUPR: 0.228
+    AUPR_CI-95%:
+    - 0.067
+    - 0.435
+    AUPR_norm: 1.943
+    AUPR_norm_CI-95%:
+    - 0.746
+    - 4.853
+n_patients: 151
+positive_class_ratio: 0.126
+replicable_models: []

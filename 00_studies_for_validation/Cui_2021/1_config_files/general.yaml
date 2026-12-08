@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1016/j.radonc.2020.09.039
+  observed_outcome: [survival]
+  study_name: Cui
+  test size: 53
+  test_type: internal
+  training_size: 131
+  year: 2021
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: fixed_bin_size
+  dimension: 3D
+  feature_extraction_software: PyRadiomics
+  feature_families: [stat, morph, glcm, glrlm, glszm, ngtdm, ngldm]
+  filters: [laplacian of gaussian, wavelet]
+  image_normalisation: Standardization
+  image_rescaling: 1mm-isotropic
+  num_or_size_bins: 25
+  segmentation: [tumour]
+
+Models and results:
+  model_software: scikit-learn
+  models: [CoxRegression]
+  evaluation_metric: C-Index
+  best result: 0.659
+  95%-CI: [0.532,0.787]
+  signature_feature_families: [glszm]
+  signature_filters: []

@@ -1,0 +1,30 @@
+feature_set: # list of pre-RT image sequences that is required  
+- pre_T2w_tumour
+#- pre_T2w_PTV4
+#- pre_T2w_PTV6
+#- pre_T2w_PTV8
+image_data: # list of corresponding tp and mod for feature sets  
+- [pre,T2w]
+#- [pre,T2w,PTV4]
+#- [pre,T2w,PTV6]
+#- [pre,T2w,PTV8]
+
+mask_selection:
+- mask
+#- cluster_mask
+#- cluster_mask
+#- cluster_mask
+
+NIFTI:  # RTSTRUCTs are not working for some special models with sub regions, in that case NIFTIs are used
+- False
+#- True
+#- True
+#- True
+
+models: # list of all models in this study
+- dmfs_pre_T2w_tumour
+#- dmfs_pre_T2w_PTV4
+#- dmfs_pre_T2w_PTV6
+#- dmfs_pre_T2w_PTV8
+
+special_features: False

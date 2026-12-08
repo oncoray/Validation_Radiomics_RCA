@@ -1,0 +1,76 @@
+features: # model signature
+  cm_corr_d1_2d_avg_fbn_n64:
+    table: [pre_T2w]
+  cm_auto_corr_d1_2d_avg_fbn_n64:
+    table: [pre_T2w]
+  cm_sum_var_d1_2d_avg_fbn_n64:
+    table: [pre_T2w]
+  cm_sum_entr_d1_2d_avg_fbn_n64:
+    table: [pre_T2w]
+  cm_info_corr1_d1_2d_avg_fbn_n64:
+    table: [pre_T2w]
+  cm_info_corr2_d1_2d_avg_fbn_n64:  
+    table: [pre_T2w]
+  cm_joint_entr_d1_2d_avg_fbn_n64:
+    table: [pre_T2w]
+  cm_diff_var_d1_2d_avg_fbn_n64:
+    table: [pre_T2w] 
+  cm_inv_diff_norm_d1_2d_avg_fbn_n64:
+    table: [pre_T2w] 
+  stat_median:
+    table: [pre_T2w]  
+  stat_p10:
+    table: [pre_T2w]  
+
+
+    
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: good_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: False 
+
+information_preprocessing: # for further evaluation
+  software: null 
+  segmentation: tumor
+  dimension: 2D
+  resampling: null
+  image_normalisation: null
+  binning_method: fbn
+  bins: 64
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [stat,glcm]
+  filters: []
+  n_features: 12
+  feature_normalisation: null
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [fitness optimization]
+  model_hyperparameter: True
+
+reference_model: SupportVectorMachine
+
+models: 
+  SupportVectorMachine:
+    study_result: null # AUC not recorded
+    95%_CI: []
+    type: simple
+    class: sklearn.svm.SVC
+    params:
+      C: 100
+      kernel: poly
+      degree: 3
+      probability: True
+      random_state: 42

@@ -1,0 +1,24 @@
+feature_set: # list of pre-RT image sequences that is required  
+- pre_T2w_tumour
+#- pre_T2w_mesorectum
+
+image_data: # list of corresponding tp and mod for feature sets  
+- [pre,T2w]
+#- [pre,T2w]
+mask_selection:
+- mask
+#- mesorectum
+
+
+NIFTI:  # RTSTRUCTs are not working for some special models with sub regions, in that case NIFTIs are used
+- False
+#- False
+
+models: # list of all models in this study
+- response_pre_T2w_tumour_pCR
+- response_pre_T2w_tumour_pGR
+- response_pre_T2w_tumour_LNM
+# - response_pre_T2w_mesorectum_pCR
+# - response_pre_T2w_mesorectum_pGR
+# - response_pre_T2w_mesorectum_LNM
+special_features: False

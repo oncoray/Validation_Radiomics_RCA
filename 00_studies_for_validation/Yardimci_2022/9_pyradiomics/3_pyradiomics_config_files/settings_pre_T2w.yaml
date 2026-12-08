@@ -1,0 +1,45 @@
+# This is an example of settings that can be used as a starting point for analyzing MR data with small (~3mm) slice
+# thickness. This is only intended as a starting point and is not likely to be the optimal settings for your dataset.
+# Some points in determining better values are added as comments where appropriate
+
+# When adapting and using these settings for an analysis, be sure to add the PyRadiomics version used to allow you to
+# easily recreate your extraction at a later timepoint:
+
+# #############################  Extracted using PyRadiomics version: <version>  ######################################
+
+imageType:
+  LoG:
+    sigma: [4.0, 6.0]
+
+  Wavelet: {}
+
+
+featureClass:
+  firstorder:
+    - Minimum
+    - Variance
+    - InterquartileRange
+    - Energy
+
+  glcm:
+    - ClusterShade
+
+  glrlm:
+    - RunLengthNonUniformity
+
+  glszm:
+    - GrayLevelNonUniformity
+    - LargeAreaHighGrayLevelEmphasis
+
+  gldm:
+    - LargeDependenceHighGrayLevelEmphasis
+
+setting:
+  # Normalization:
+  normalize: true
+  normalizeScale: 1
+
+  resampledPixelSpacing: [1.0, 1.0, 1.0]
+  interpolator: sitkBSpline
+
+  binCount: 32

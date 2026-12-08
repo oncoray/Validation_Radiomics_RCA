@@ -1,0 +1,94 @@
+features: # model signature
+  exp_cm_clust_prom_d1_3d_avg_fbsp_w25.0:
+      table: [pre_T2w_1mm]
+      coef: 0.0135
+  exp_cm_clust_shade_d1_3d_avg_fbsp_w25.0:
+      table: [pre_T2w_1mm]
+      coef: 0.0135  
+  exp_ngt_complexity_3d_fbsp_w25.0:
+      table: [pre_T2w_1mm]
+      coef: 0.0136  
+  exp_ngl_ldhge_d1_a0.0_3d_fbsp_w25.0:
+      table: [pre_T2w_1mm]
+      coef: 0.0125  
+  wavelet_coif1_llh_level_1_szm_lze_3d_fbsp_w25.0:
+      table: [pre_T2w_2mm]
+      coef: 0.011
+  wavelet_coif1_llh_level_1_szm_zs_var_3d_fbsp_w25.0:
+      table: [pre_T2w_2mm]
+      coef: 0.0112  
+  wavelet_coif1_lhl_level_1_szm_zsnu_3d_fbsp_w25.0:
+      table: [pre_T2w_2mm]
+      coef: 0.0095  
+  wavelet_coif1_lhh_level_1_szm_zsnu_3d_fbsp_w25.0:
+      table: [pre_T2w_2mm]
+      coef: 0.0088  
+  wavelet_coif1_lhh_level_1_szm_zs_var_3d_fbsp_w25.0:
+      table: [pre_T2w_2mm]
+      coef: 0.011
+  wavelet_coif1_hhl_level_1_szm_zsnu_3d_fbsp_w25.0:
+      table: [pre_T2w_2mm]
+      coef: 0.0109 
+  cT:
+      table: [clinical]
+      coef: 0.015 
+  morph_volume:
+      table: [pre_T2w_1mm]
+      coef: 0.01
+
+
+
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+intercept: 0 # intercept of the model
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: good_response
+best result: 0.793
+95%-CI: []
+
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm and 2mm-isotropic
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [clinical,morph,glszm, glcm, ngtdm,ngldm]
+  filters: [Wavelet,exponential]
+  n_features: 12
+  feature_normalisation: z-score
+  robustness_test: multiple ROIs
+  variance_test: null
+  redundancy_test:  [partial least squares regression]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.793 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+
+

@@ -1,0 +1,71 @@
+features: # model signature
+  wavelet_coif1_lll_level_1_invar_cm_mcc_d1_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -1.951
+  wavelet_coif1_lhl_level_1_invar_szm_zs_entr_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: 1.839
+  wavelet_coif1_hhh_level_1_invar_cm_inv_var_d1_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: 1.532
+  exp_szm_sze_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -2.472
+  lbp_3d_kurt_d1.0_rlm_r_perc_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -1.407
+  wavelet_coif1_hhh_level_1_invar_cm_clust_shade_d1_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -1.061  
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: poor_response
+best result: 0.68
+95%-CI: [0.55,0.8]
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: null
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [glcm,glszm,glrlm]
+  filters: [Wavelet,exponential,lbp]
+  n_features: 6
+  feature_normalisation: min_max
+  robustness_test: multiple ROIs/ROI augmentation
+  variance_test: null
+  redundancy_test:  [t_test, LASSO, recursive SVM]
+  model_hyperparameter: not completely mentioned
+
+reference_model: SupportVectorMachine
+
+models: 
+  SupportVectorMachine:
+    study_result: 0.68 # documented performance in the study
+    95%_CI: [0.55,0.8]
+    type: simple
+    class: sklearn.svm.SVC
+    params:
+      kernel: linear
+      probability: True
+      random_state: 42
+

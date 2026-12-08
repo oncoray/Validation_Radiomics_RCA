@@ -1,0 +1,72 @@
+features: # model signature
+  log-sigma-5-0-mm-3D_glszm_SmallAreaEmphasis:
+    table: [pre_T2w]
+    coef: 1.621 
+  wavelet-LHL_glcm_Correlation:
+    table: [pre_T2w]
+    coef: -0.581  
+  wavelet-LHL_firstorder_10Percentile:
+    table: [pre_T2w]
+    coef: 0.66 
+  wavelet-HHL_glcm_MCC:
+    table: [pre_T2w]
+    coef: -0.074  
+  wavelet-HHL_glcm_Imc1:
+    table: [pre_T2w]
+    coef: 0.984  
+  wavelet-HHL_firstorder_Kurtosis:
+    table: [pre_T2w]
+    coef: -0.144
+  wavelet-HHL_glszm_SmallAreaHighGrayLevelEmphasis:
+    table: [pre_T2w]
+    coef: -0.070
+
+
+
+feature_normalisation: z_score # Are features normalized before usage
+exact_parameter: True # Model parameters are shown in the paper
+intercept: -0.875 # intercept of the model
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: good_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 2mm-isotropic
+  image_normalisation: standardisation
+  binning_method: fbs
+  bins: 5
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [stat,glcm,glszm]
+  filters: [wavelet,LoG]
+  n_features: 7
+  feature_normalisation: z-score
+  robustness_test: multiple ROIs/ROI augmentation
+  variance_test: null
+  redundancy_test:  [univariat analysis, spearman correlation, LASSO]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.8 # documented performance in the study
+    95%_CI: [0.58,0.94]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+
+

@@ -1,0 +1,111 @@
+features: # model signature
+  wavelet-LLL_firstorder_Skewness:
+    table: [pre_T2w]
+    coef: 0.056
+  exponential_glrlm_RunEntropy:
+    table: [pre_T2w]
+    coef: 0.045
+  wavelet-HHL_glszm_GrayLevelNonUniformity:
+    table: [pre_T2w]
+    coef: 0.043
+  wavelet-HLL_firstorder_Mean:
+    table: [pre_T2w]
+    coef: 0.017
+  exponential_glszm_ZoneEntropy:
+    table: [pre_T2w]
+    coef: 0.012
+  wavelet-LHL_firstorder_Mean:
+    table: [pre_T2w]
+    coef: 0.009
+  wavelet-LLH_firstorder_Skewness:
+    table: [pre_T2w]
+    coef: -0.003
+  exponential_firstorder_Skewness:
+    table: [pre_T2w]
+    coef: -0.006
+  wavelet-HHL_glszm_LargeAreaEmphasis:
+    table: [pre_T2w]
+    coef: -0.023
+  wavelet-HHL_glszm_LargeAreaHighGrayLevelEmphasis:
+    table: [pre_T2w]
+    coef: -0.043
+  wavelet-LLH_glszm_LargeAreaHighGrayLevelEmphasis:
+    table: [pre_T2w]
+    coef: -0.061
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: response_ypTypN
+outcome_var: [response_ypTypN]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+best result: 0.912
+95%-CI: [0.827,0.964]
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: null
+  image_normalisation: Standardisation
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [stat,glszm,glrlm]
+  filters: [Wavelet,exponential]
+  n_features: 11
+  feature_normalisation: null
+  robustness_test: multiple ROIs
+  variance_test: variance threshold algorithm <0.8
+  redundancy_test:  [LASSO, PCA]
+  model_hyperparameter: yes
+
+reference_model: KNearestNeighbors
+
+models: 
+  LogisticRegression:
+    study_result: 0.801 # documented performance in the study
+    95%_CI: [0.696,0.882]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: l2
+      solver: liblinear
+      random_state: 42
+
+  RandomForest:
+    study_result: 0.912 # documented performance in the study
+    95%_CI: [0.827,0.964]
+    type: simple
+    class: sklearn.ensemble.RandomForestClassifier
+    params:
+      n_estimators: 15
+      random_state: 42
+
+  KNearestNeighbors:
+    study_result: 0.945 # documented performance in the study
+    95%_CI: [0.870,0.984]
+    type: simple
+    class: sklearn.neighbors.KNeighborsClassifier
+    params:
+      n_neighbors: 5 
+
+  DecisionTree:
+    study_result: 0.870 # documented performance in the study
+    95%_CI: [0.775,0.935]
+    type: simple
+    class: sklearn.tree.DecisionTreeClassifier
+    params:
+      criterion: gini
+

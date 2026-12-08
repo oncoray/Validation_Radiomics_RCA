@@ -1,0 +1,84 @@
+features: # model signature
+  ngt_strength_3d_fbn_n100:
+    table: [pre_T2w]
+    coef: -0.701013106
+  log_s_0.01_ngt_strength_3d_fbn_n100:
+    table: [pre_T2w]
+    coef: 0.741285444
+  log_s_1.0_cm_clust_prom_d1_3d_avg_fbn_n100:
+    table: [pre_T2w]
+    coef: 0.663658368
+  log_s_1.0_szm_gl_var_3d_fbn_n100:
+    table: [pre_T2w]
+    coef: -0.585953739
+  wavelet_coif1_lhl_level_1_cm_clust_prom_d1_3d_avg_fbn_n100:
+    table: [pre_T2w]
+    coef: 0.297056337
+  wavelet_coif1_lhl_level_1_cm_diff_var_d1_3d_avg_fbn_n100:
+    table: [pre_T2w]
+    coef: -0.474219494
+  wavelet_coif1_lhl_level_1_szm_gl_var_3d_fbn_n100:
+    table: [pre_T2w]
+    coef: 0.76460992
+  wavelet_coif1_lhl_level_1_ngl_gl_var_d1_a0.0_3d_fbn_n100:
+    table: [pre_T2w]
+    coef: -0.648907591
+  wavelet_coif1_hll_level_1_ngt_strength_3d_fbn_n100:
+    table: [pre_T2w]
+    coef: -0.331911253
+  wavelet_coif1_hlh_level_1_ngt_strength_3d_fbn_n100:
+    table: [pre_T2w]
+    coef: 0.338608148
+  wavelet_coif1_lll_level_1_ngt_strength_3d_fbn_n100:
+      table: [pre_T2w]
+      coef: -0.369032483
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+best result: 0.788
+95%-CI: []
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: standardisation
+  binning_method: fbn
+  bins: 100
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [morph, ngtdm, glcm,glszm,glrlm,ngldm]
+  filters: [LoG,Wavelet]
+  n_features: 11
+  feature_normalisation: z-score
+  robustness_test: null
+  variance_test: remove lower 50%
+  redundancy_test:  [univariat, Lasso]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.788 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42

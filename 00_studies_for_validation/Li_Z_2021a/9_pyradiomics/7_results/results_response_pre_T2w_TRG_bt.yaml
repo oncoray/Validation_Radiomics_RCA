@@ -1,0 +1,71 @@
+best_model: RandomForest
+metrics_score: .nan
+models:
+  DecisionTree:
+    AUC: 0.557
+    AUC_CI-95%:
+    - 0.451
+    - 0.664
+    AUPR: 0.395
+    AUPR_CI-95%:
+    - 0.295
+    - 0.502
+    AUPR_norm: 1.101
+    AUPR_norm_CI-95%:
+    - 0.951
+    - 1.337
+  IdenticalModel:
+    AUC: 0.43
+    AUC_CI-95%:
+    - 0.354
+    - 0.51
+    AUPR: 0.32
+    AUPR_CI-95%:
+    - 0.246
+    - 0.384
+    AUPR_norm_CI-95%:
+    - 0.767
+    - 1.025
+    AUP_normalised: 0.889
+  KNearestNeighbors:
+    AUC: 0.544
+    AUC_CI-95%:
+    - 0.429
+    - 0.654
+    AUPR: 0.395
+    AUPR_CI-95%:
+    - 0.288
+    - 0.52
+    AUPR_norm: 1.103
+    AUPR_norm_CI-95%:
+    - 0.912
+    - 1.345
+  LogisticRegression:
+    AUC: 0.56
+    AUC_CI-95%:
+    - 0.45
+    - 0.659
+    AUPR: 0.438
+    AUPR_CI-95%:
+    - 0.31
+    - 0.565
+    AUPR_norm: 1.224
+    AUPR_norm_CI-95%:
+    - 0.949
+    - 1.562
+  RandomForest:
+    AUC: 0.593
+    AUC_CI-95%:
+    - 0.478
+    - 0.706
+    AUPR: 0.449
+    AUPR_CI-95%:
+    - 0.321
+    - 0.591
+    AUPR_norm: 1.255
+    AUPR_norm_CI-95%:
+    - 0.987
+    - 1.594
+n_patients: 236
+positive_class_ratio: 0.36
+replicable_models: []

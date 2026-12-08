@@ -1,0 +1,59 @@
+__pycache__/
+.ipynb_checkpoints/
+.vscode
+.venv/
+.env
+**/8_notebooks/
+resources/excluded_patients.txt
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Local Python environments and environment secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local IDE settings
+.vscode/
+.idea/
+
+# Operating system and temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.tmp
+*.log
+
+# Original patient tables (not for public release)
+data_final_number.csv
+clinical_predictors.csv
+clinical_predictor.csv
+data_img_clin.csv
+data_table.csv
+
+# Original medical imaging and segmentation files
+# Remove individual patterns only if explicitly approved for release.
+*.dcm
+*.dicom
+*.nii
+*.nii.gz
+*.nrrd
+*.mha
+*.mhd
+
+# Local internal review notes
+REVIEW_NOTES*
+REFACTOR_NOTES*

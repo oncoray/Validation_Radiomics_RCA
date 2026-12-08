@@ -1,0 +1,29 @@
+General:
+  DOI: 10.3389/pore.2024.1611744
+  observed_outcome: [response]
+  study_name: Kaval
+  test size: 28
+  test_type: internal
+  training_size: 65
+  year: 2024
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: fixed_bin_size
+  dimension: 3D
+  feature_extraction_software: PyRadiomics
+  feature_families: [first order, shape, glcm, glrlm, glszm, ngldm]
+  filters: [wavelet,LoG]
+  image_normalisation: Standardization
+  image_rescaling: 3mm
+  num_or_size_bins: 5
+  segmentation: [tumour,mesorectum]
+
+Models and results:
+  model_software: not mentioned
+  models: [LightGradientBoostingMachine, LogisticRegression, NaiveBayes]
+  evaluation_metric: AUC
+  best result: 0.8456
+  95%-CI: []
+  signature_feature_families: [shape, first order, glcm, glszm,ngldm]
+  signature_filters: [LoG, wavelet]

@@ -1,0 +1,63 @@
+features: # model signature
+  stat_energy:
+    table: [pre_T2w]
+  log_s_0.35_rlm_rlnu_2d_s_mrg_fbn_n32:
+    table: [pre_T2w]
+  asphericity_10_20:
+    table: [pre_T2w]
+  log_s_0.7_ih_uniformity_fbn_n32:
+    table: [pre_T2w]
+  compactness_10_30:
+    table: [pre_T2w]
+
+
+
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+best result: 0.83
+95%-CI: []
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: False
+
+information_preprocessing: # for further evaluation
+  software: Moddicom
+  segmentation: tumor
+  dimension: 2D
+  resampling: 0.7mm-planar
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbn  # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 32 # same as used_binning_method
+  feature_families: [stat,glrlm,morph,ih]
+  filters: [binary_filter,LoG]
+  n_features: 5
+  feature_normalisation: z-score
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [univariat]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.83 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+

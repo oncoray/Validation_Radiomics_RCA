@@ -1,0 +1,84 @@
+features: # model signature
+  szm_hgze_3d_fbn_n64:
+    table: [pre_T2w]
+  cm_clust_shade_d1_3d_avg_fbn_n64:
+    table: [pre_T2w]
+  ngl_ldlge_d1_a0.0_3d_fbn_n64:
+    table: [pre_T2w]
+  rlm_lrlge_3d_avg_fbn_n64:
+    table: [pre_T2w]
+  ngt_busyness_3d_fbn_n64:
+    table: [pre_T2w]  
+  morph_av:
+    table: [pre_T2w]  
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: good_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: standardisation
+  binning_method: fbn
+  bins: 64
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [morph,glcm,glszm,glrlm,ngldm,ngtdm]
+  filters: []
+  n_features: 6
+  feature_normalisation: z-score
+  robustness_test: ComBat harmonisation
+  variance_test: null
+  redundancy_test:  [univariate analysis, MRMR]
+  model_hyperparameter: not mentioned
+
+reference_model: RandomForest
+
+models: 
+  RandomForest:
+    study_result: 0.85 # documented performance in the study
+    95%_CI: [0.84,0.86]
+    type: simple
+    class: sklearn.ensemble.RandomForestClassifier
+    params:
+      random_state: 42
+
+  KNearestNeighbors:
+    study_result: 0.73 # documented performance in the study
+    95%_CI: [0.71,0.75]
+    type: simple
+    class: sklearn.neighbors.KNeighborsClassifier
+    params:
+      n_neighbors: 5 
+
+  NaiveBayesianNetwork:
+    study_result: 0.71 # documented performance in the study
+    95%_CI: [0.68,0.74]
+    type: simple
+    class: sklearn.naive_bayes.GaussianNB
+    params:
+      priors: null
+
+  GradientBoosted:
+    study_result: 0.73 # documented performance in the study
+    95%_CI: [0.71,0.75]
+    type: simple
+    class: sklearn.ensemble.GradientBoostingClassifier
+    params:
+      random_state: 42

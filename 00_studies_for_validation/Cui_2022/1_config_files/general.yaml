@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1016/j.acra.2021.11.024
+  observed_outcome: [survival]
+  study_name: Cui
+  test size: 70
+  test_type: internal
+  training_size: 164
+  year: 2022
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: fixed_bin_number
+  dimension: 3D
+  feature_extraction_software: PyRadiomics
+  feature_families: [stat, morph, glcm, glrlm, glszm, ngtdm, ngldm]
+  filters: []
+  image_normalisation: Standardization
+  image_rescaling: 1mm-isotropic
+  num_or_size_bins: 25
+  segmentation: [tumour]
+
+Models and results:
+  model_software: not mentioned
+  models: [CoxRegression]
+  evaluation_metric: C-Index
+  best result: 0.668
+  95%-CI: [0.533,0.803]
+  signature_feature_families: [stat,glcm,glrlm]
+  signature_filters: []

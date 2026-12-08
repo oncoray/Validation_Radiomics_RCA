@@ -1,0 +1,68 @@
+features: # model signature
+  morph_area_mesh:
+    table: [pre_T2w]
+    coef: 0.28  
+  morph_comp_1:
+    table: [pre_T2w]
+    coef: -0.02 
+  cm_diff_var_d1_3d_avg_fbs_w128.0:
+    table: [pre_T2w]
+    coef: -0.0005  
+  szm_lgze_3d_fbs_w128.0:
+    table: [pre_T2w]
+    coef: 0.1  
+  gabor_s_2.0_g_1.5_l_1.4_t_30.0_3D_stat_std:
+    table: [pre_T2w]
+    coef: 0.11  
+  gabor_s_2.828_g_1.5_l_1.4_t_30.0_3D_stat_kurt:
+    table: [pre_T2w]
+    coef: 0.05  
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+intercept: 0 # intercept of the model
+
+outcome: response_ypTypN
+outcome_var: [response_ypTypN]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: CERR
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: null
+  binning_method: fbs
+  bins: 128
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [morph,stat,glcm,glszm]
+  filters: [gabor]
+  n_features: 6
+  feature_normalisation: null
+  robustness_test: magnetic field strength (Wilcoxon)
+  variance_test: null
+  redundancy_test:  [LASSO]
+  model_hyperparameter: not mentioned
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.75 # documented performance in the study
+    95%_CI: [0.59,0.91]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+    

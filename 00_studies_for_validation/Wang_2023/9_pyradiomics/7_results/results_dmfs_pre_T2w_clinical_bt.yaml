@@ -1,0 +1,24 @@
+best_model: CoxRegression
+metrics_score: .nan
+models:
+  CoxRegression:
+    1_yrs_dmfs:
+      CI-95%:
+      - 0.243
+      - .nan
+      metric: AUC
+      result: 0.617
+    3_yrs_dmfs:
+      CI-95%:
+      - 0.42
+      - 0.772
+      metric: AUC
+      result: 0.6
+    event_time:
+      CI-95%:
+      - 0.46
+      - 0.697
+      metric: c_index
+      result: 0.587
+n_patients: 213
+replicable_models: []

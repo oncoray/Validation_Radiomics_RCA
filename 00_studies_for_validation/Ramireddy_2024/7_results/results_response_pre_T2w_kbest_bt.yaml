@@ -1,0 +1,58 @@
+best_model: RandomForest
+metrics_score: 76.6
+models:
+  LogisticRegression:
+    AUC: 0.537
+    AUC_CI-95%:
+    - 0.388
+    - 0.669
+    AUPR: 0.167
+    AUPR_CI-95%:
+    - 0.093
+    - 0.255
+    AUPR_norm: 1.188
+    AUPR_norm_CI-95%:
+    - 0.855
+    - 1.705
+  MultiLayerPerceptron:
+    AUC: 0.498
+    AUC_CI-95%:
+    - 0.359
+    - 0.64
+    AUPR: 0.17
+    AUPR_CI-95%:
+    - 0.088
+    - 0.273
+    AUPR_norm: 1.213
+    AUPR_norm_CI-95%:
+    - 0.816
+    - 2.059
+  RandomForest:
+    AUC: 0.573
+    AUC_CI-95%:
+    - 0.418
+    - 0.709
+    AUPR: 0.196
+    AUPR_CI-95%:
+    - 0.101
+    - 0.317
+    AUPR_norm: 1.397
+    AUPR_norm_CI-95%:
+    - 0.918
+    - 2.244
+  SupportVectorMachine:
+    AUC: 0.499
+    AUC_CI-95%:
+    - 0.304
+    - 0.668
+    AUPR: 0.164
+    AUPR_CI-95%:
+    - 0.083
+    - 0.271
+    AUPR_norm: 1.168
+    AUPR_norm_CI-95%:
+    - 0.754
+    - 1.881
+n_patients: 233
+positive_class_ratio: 0.142
+replicable_models: []

@@ -1,0 +1,110 @@
+# This is an example of settings that can be used as a starting point for analyzing MR data with small (~3mm) slice
+# thickness. This is only intended as a starting point and is not likely to be the optimal settings for your dataset.
+# Some points in determining better values are added as comments where appropriate
+
+# When adapting and using these settings for an analysis, be sure to add the PyRadiomics version used to allow you to
+# easily recreate your extraction at a later timepoint:
+
+# #############################  Extracted using PyRadiomics version: <version>  ######################################
+
+imageType:
+  LoG:
+    sigma: [1.0]
+
+  Wavelet: {}
+
+
+  # LoG:
+  #   # If you include sigma values >5, remember to also increase the padDistance. Because of resampling to (2, 2, 2), the
+  #   # use of sigmas < 2 mm is not recommended.
+  #   sigma: [2.0, 3.0, 4.0, 5.0]
+  # Wavelet: {}
+
+featureClass:
+  glcm:
+    - DifferenceVariance
+    - DifferenceEntropy
+    - MaximumProbability
+
+setting:
+  # Normalization:
+  normalize: true
+  # normalizeScale: 100  # This allows you to use more or less the same bin width.
+  # removeOutliers: 3
+
+
+  # Resampling:
+    # sitkNearestNeighbor (= 1)
+    # sitkLinear (= 2)
+    # sitkBSpline (= 3)
+    # sitkGaussian (= 4)
+    # sitkLabelGaussian (= 5)
+    # sitkHammingWindowedSinc (= 6)
+    # sitkCosineWindowedSinc (= 7)
+    # sitkWelchWindowedSinc (= 8)
+    # sitkLanczosWindowedSinc (= 9)
+    # sitkBlackmanWindowedSinc (= 10)
+
+
+  resampledPixelSpacing: [1, 1, 1]
+  interpolator: 'sitkBSpline'
+  # padDistance: 5
+  
+  # # Pre-Cropping:
+  # preCrop: False
+  
+  # # Resegmentation:
+  # resegmentRange: [lower, upper]
+  # resegmentMode: absolute #relative, sigma
+  # resegmentShape: False
+  
+  # # Mask validation:
+  # minimumROIDimensions: 2
+  # minimumROISize: 50
+  # geometryTolerance: 1e-16
+  # correctMask: False
+
+  # # Miscellaneous:
+  # additionalInfo: True
+
+  # # Misc:
+  # # default label value. Labels can also be defined in the call to featureextractor.execute, as a commandline argument,
+  # # or in a column "Label" in the input csv (batchprocessing)
+  label: 1
+
+  # # Image discretization:
+  # # The ideal number of bins is somewhere in the order of 16-128 bins. A possible way to define a good binwidt is to
+  # # extract firstorder:Range from the dataset to analyze, and choose a binwidth so, that range/binwidth remains approximately
+  # # in this range of bins.
+  # binWidth: 25
+  # binCount: 100
+
+  # # Forced 2D extraction:
+  # force2D: False
+  # force2Ddimension: 0
+
+  # # Texture matrix weighting:
+  # weightingNorm: euclidean # euclidean, infinity, no_weighting, manhattan, None
+
+  # # Distance to neighbour
+  # distances: 1 # distance between center voxel and neighbour voxel for which angles should be generated
+
+  # ## Feature class specific settings
+  # # First order:
+  # voxelArrayShift: 300
+
+  # # GLCM:
+  # symmetricalGLCM: True
+
+  # # GLDM:
+  # gldm_a: 0 # cutoff value for dependence
+
+  # ## Voxel-based specific settings
+  # kernelRadius: 1 # kernel_size = 2*kernelRadius + 1
+  # maskedKernel: True # use only voxels inside the mask
+  # initValue: 0 # value to use for voxels outside the ROI or failed calculations, nan means transparent
+  # voxelBatch: -1, maximum number of voxels calculated in a batch
+
+
+
+

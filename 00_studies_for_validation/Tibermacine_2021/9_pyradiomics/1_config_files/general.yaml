@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1093/bjs/znab191
+  observed_outcome: [disease free survival]
+  study_name: Tibermacine
+  test size: 48
+  test_type: internal
+  training_size: 98
+  year: 2021
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: fixed_bin_size
+  dimension: 3D
+  feature_extraction_software: PyRadiomics
+  feature_families: [stat, morph, glcm, glrlm, glszm, ngtdm, ngldm]
+  filters: [square, logarithm, square root, exponential, wavelet, lbp]
+  image_normalisation: Standardization
+  image_rescaling: 1mm
+  num_or_size_bins: 20
+  segmentation: [tumour]
+
+Models and results:
+  model_software: not mentioned
+  models: [RandomForest]
+  evaluation_metric: AUC
+  best result: 0.76
+  95%-CI: [0.7,0.82]
+  signature_feature_families: [stat, glrlm, ngtdm, glszm, ngldm]
+  signature_filters: [square, logarithm, square root, exponential, wavelet, lbp]

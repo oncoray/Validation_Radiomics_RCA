@@ -1,0 +1,19 @@
+best_model: RandomForest
+metrics_score: .nan
+models:
+  RandomForest:
+    AUC: 0.459
+    AUC_CI-95%:
+    - 0.315
+    - 0.588
+    AUPR: 0.144
+    AUPR_CI-95%:
+    - 0.078
+    - 0.239
+    AUPR_norm: 1.048
+    AUPR_norm_CI-95%:
+    - 0.782
+    - 1.546
+n_patients: 232
+positive_class_ratio: 0.138
+replicable_models: []

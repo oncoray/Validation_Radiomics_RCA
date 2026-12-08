@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1038/s41598-024-72916-9
+  observed_outcome: [response,LNM]
+  study_name: Qin
+  test size: 63
+  test_type: internal
+  training_size: 146
+  year: 2024
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: not mentioned
+  dimension: 3D
+  feature_extraction_software: uAI Research Platform (PyRadiomics)
+  feature_families: [stat, morph, glrlm, glszm, ngldm]
+  filters: [LoG, wavelet]
+  image_normalisation: Standardization
+  image_rescaling: 1mm-isotropic
+  num_or_size_bins: not mentioned
+  segmentation: [tumour,mesorectum]
+
+Models and results:
+  model_software: scikit-learn
+  models: [LogisticRegression, RandomForest, KNearestNeighbor, DecisionTree]
+  evaluation_metric: AUC
+  best result: 0.669
+  95%-CI: [0.553,0.785]
+  signature_feature_families: [stat, morph, glrlm, glszm, ngldm]
+  signature_filters: [LoG, wavelet]

@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1007/s00261-019-01971-y
+  observed_outcome: [response]
+  study_name: Shu
+  test size: 0
+  test_type: none
+  training_size: 136
+  year: 2019
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: not mentioned
+  dimension: 3D
+  feature_extraction_software: Artificial Intelligence Kit 
+  feature_families: [ih]
+  filters: []
+  image_normalisation: not mentioned
+  image_rescaling: not mentioned
+  num_or_size_bins: not mentioned
+  segmentation: [tumour]
+
+Models and results:
+  model_software: SPSS
+  models: [LogisticRegression]
+  evaluation_metric: AUC
+  best result: 0.751
+  95%-CI: []
+  signature_feature_families: [ih]
+  signature_filters: []

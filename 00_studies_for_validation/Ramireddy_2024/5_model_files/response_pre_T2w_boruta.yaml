@@ -1,0 +1,97 @@
+features: # model signature
+  szm_lzlge_2d_fbsp_w32.0:
+    table: [pre_T2w]
+  szm_lze_2d_fbsp_w32.0:
+    table: [pre_T2w]
+  ngl_glnu_d1_a0.0_2d_fbsp_w32.0:
+    table: [pre_T2w]
+  stat_kurt:
+    table: [pre_T2w]
+
+
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Should not matter for the models
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 2D
+  resampling: 2mm-isotropic
+  image_normalisation: standardisation
+  binning_method: fbn
+  bins: 32
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [stat,ngldm,glszm]
+  filters: []
+  n_features: 4
+  feature_normalisation: null
+  robustness_test: null
+  variance_test: remove lower 50%
+  redundancy_test:  [univariat, Lasso]
+  model_hyperparameter: yes
+
+reference_model: RandomForest
+
+models: 
+  LogisticRegression:
+    study_result: 0.558 # documented performance in the study
+    95%_CI: [0.557,0.560]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      C: 0.001
+      random_state: 42
+      solver: saga
+
+  SupportVectorMachine:
+    study_result: 0.539 # documented performance in the study
+    95%_CI: [0.537,0.541]
+    type: simple
+    class: sklearn.svm.SVC
+    params:
+      C: 0.1
+      gamma: 0.1  # supplementary says degree=0.1, which is not a valid parameter for sigmoid SVC, so I assume they meant gamma
+      kernel: sigmoid
+      probability: True
+      random_state: 42
+
+  RandomForest:
+    study_result: 0.621 # documented performance in the study
+    95%_CI: [0.620,0.622]
+    type: simple
+    class: sklearn.ensemble.RandomForestClassifier
+    params:
+      criterion: entropy
+      max_depth: 9
+      max_features: 1
+      min_samples_leaf: 0.2
+      min_samples_split: 0.1
+      n_estimators: 64
+      random_state: 42
+
+  MultiLayerPerceptron:
+    study_result: 0.444 # documented performance in the study
+    95%_CI: [0.443,0.445]
+    type: simple
+    class: sklearn.neural_network.MLPClassifier
+    params:
+      alpha: 0.05
+      hidden_layer_sizes: [28,34,8]
+      learning_rate_init: 0.0001
+      random_state: 42

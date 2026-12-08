@@ -1,0 +1,87 @@
+features: # model signature
+  wavelet-LLH_glszm_GrayLevelNonUniformity:
+    table: [pre_T2w]
+    coef: 0.0688
+  wavelet-LHL_ngtdm_Contrast:
+    table: [pre_T2w]
+    coef: 0.0594
+  log-sigma-5-0-mm-3D_glszm_HighGrayLevelZoneEmphasis:
+    table: [pre_T2w]
+    coef: 0.0031
+  wavelet-HLH_glszm_LowGrayLevelZoneEmphasis:
+    table: [pre_T2w]
+    coef: -0.0031
+  log-sigma-5-0-mm-3D_glszm_GrayLevelNonUniformityNormalized:
+    table: [pre_T2w]
+    coef: -0.0063
+  wavelet-LHH_glcm_ClusterProminence:
+    table: [pre_T2w]
+    coef: -0.0063
+  log-sigma-2-0-mm-3D_glcm_ClusterProminence:
+    table: [pre_T2w]
+    coef: -0.0094
+  wavelet-HHH_glcm_ClusterTendency:
+    table: [pre_T2w]
+    coef: -0.0119 
+  log-sigma-5-0-mm-3D_firstorder_Skewness:
+    table: [pre_T2w]
+    coef: -0.0141 
+  original_glrlm_LongRunHighGrayLevelEmphasis:
+    table: [pre_T2w]
+    coef: -0.025 
+  wavelet-LLH_glrlm_RunVariance:
+    table: [pre_T2w]
+    coef: -0.0281   
+  log-sigma-2-0-mm-3D_glrlm_RunVariance:
+    table: [pre_T2w]
+    coef: -0.05   
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: survival_os
+outcome_var: [event_os]
+metrics: [AUC]
+
+category: survival
+task: classification
+endpoint: overall_survival
+best result: 0.813
+95%-CI: [0.664,0.963]
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 3mm-isotropic
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [stat,glcm,glszm,glrlm,ngtdm]
+  filters: [Wavelet,LoG]
+  n_features: 12
+  feature_normalisation: z-score
+  robustness_test: multiple ROIs
+  variance_test: null
+  redundancy_test:  [spearman, Lasso]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.813 # documented performance in the study
+    95%_CI: [0.664,0.963]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+

@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1016/j.ejrad.2019.06.013
+  observed_outcome: [response]
+  study_name: Ferrari
+  test size: 27
+  test_type: internal
+  training_size: 28
+  year: 2019
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: not done
+  dimension: 3D
+  feature_extraction_software: Dicom-tools
+  feature_families: [stat, glcm]
+  filters: [entropy_filter]
+  image_normalisation: not done
+  image_rescaling: not mentioned
+  num_or_size_bins: not done
+  segmentation: [tumour]
+
+Models and results:
+  model_software: not mentioned
+  models: [RandomForest]
+  evaluation_metric: AUC
+  best result: 0.83
+  95%-CI: [0.71,0.92]
+  signature_feature_families: [stat]
+  signature_filters: [entropy_filter]

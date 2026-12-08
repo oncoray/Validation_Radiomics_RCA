@@ -1,0 +1,85 @@
+features: # model signature
+  morph_pca_maj_axis:
+    table: [pre_T2w]
+  log_s_2.0_rlm_r_perc_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+  log_s_3.0_szm_glnu_3d_fbsp_w25.0:
+    table: [pre_T2w]
+  log_s_4.0_ngl_hdhge_d1_a0.0_3d_fbsp_w25.0:
+    table: [pre_T2w]
+  log_s_5.0_stat_p90:
+    table: [pre_T2w]
+  wavelet_coif1_llh_level_1_cm_mcc_d1_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: 1.002
+  wavelet_coif1_lhl_level_1_cm_mcc_d1_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: 1.134
+  wavelet_coif1_lhh_level_1_stat_kurt:
+    table: [pre_T2w]  
+  wavelet_coif1_lhh_level_1_szm_glnu_norm_3d_fbsp_w25.0:
+    table: [pre_T2w]  
+  wavelet_coif1_lhh_level_1_szm_lzlge_3d_fbsp_w25.0:
+    table: [pre_T2w]
+  wavelet_coif1_lhh_level_1_szm_zsnu_norm_3d_fbsp_w25.0:
+    table: [pre_T2w]
+  wavelet_coif1_hll_level_1_ngl_ldhge_d1_a0.0_3d_fbsp_w25.0:
+    table: [pre_T2w]
+  wavelet_coif1_hlh_level_1_stat_skew:
+    table: [pre_T2w]
+  wavelet_coif1_hhl_level_1_szm_zs_var_3d_fbsp_w25.0:
+    table: [pre_T2w]       
+  wavelet_coif1_lll_level_1_ngl_hdlge_d1_a0.0_3d_fbsp_w25.0:
+    table: [pre_T2w] 
+  cT:
+    table: [clinical]
+  cN:
+    table: [clinical]
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: survival_dmfs
+outcome_var: [event_time,1_yrs_dmfs,3_yrs_dmfs,event_dmfs] # outcomes that are evaluated and event indicator at the last position
+metrics: [c_index, AUC, AUC]
+
+category: survival
+task: survival_analysis
+endpoint: dmfs
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: False
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: null
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [morph,stat,glcm,glszm,glrlm,ngldm,clinical]
+  filters: [wavelet,LoG]
+  n_features: 18
+  feature_normalisation: null
+  robustness_test: multiple ROIs/ROI augmentation
+  variance_test: null
+  redundancy_test:  [univariate analysis,LASSO]
+  model_hyperparameter: not needed
+
+reference_model: CoxRegression
+
+models: 
+  CoxRegression:
+    study_result: 0.788 # documented performance in the study
+    95%_CI: [0.751,0.825]
+    type: simple
+    class: sksurv.linear_model.CoxPHSurvivalAnalysis
+    params:
+      alpha: 0
+

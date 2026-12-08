@@ -1,0 +1,19 @@
+best_model: SupportVectorMachine
+metrics_score: 40.1
+models:
+  SupportVectorMachine:
+    AUC: 0.496
+    AUC_CI-95%:
+    - 0.39
+    - 0.601
+    AUPR: 0.374
+    AUPR_CI-95%:
+    - 0.272
+    - 0.491
+    AUPR_norm: 1.041
+    AUPR_norm_CI-95%:
+    - 0.853
+    - 1.292
+n_patients: 236
+positive_class_ratio: 0.36
+replicable_models: []

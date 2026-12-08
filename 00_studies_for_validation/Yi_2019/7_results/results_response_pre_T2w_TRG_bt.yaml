@@ -1,0 +1,11 @@
+best_model: CombinedSVM
+metrics_score: 48.1
+models:
+  CombinedSVM:
+    AUC: 0.541
+    CI-95%:
+    - 0.426
+    - 0.653
+n_patients: 236
+positive_class_ratio: 0.36
+replicable_models: []

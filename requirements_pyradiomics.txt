@@ -1,0 +1,13 @@
+# PyRadiomics feature extraction environment
+# Python 3.6.15
+# Install separately from the main validation environment.
+
+pyradiomics==3.0.1
+numpy==1.19.5
+pandas==1.1.5
+scipy==1.5.4
+SimpleITK==2.1.1.2
+pyyaml==6.0.1
+pykwalify==1.8.0
+six==1.17.0
+ipykernel==5.5.6

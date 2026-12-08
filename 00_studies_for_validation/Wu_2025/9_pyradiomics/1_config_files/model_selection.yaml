@@ -1,0 +1,30 @@
+feature_set: # list of pre-RT image sequences that is required  
+- pre_T2w
+- pre_T2w_cluster1
+- pre_T2w_cluster2
+- pre_T2w_cluster3
+image_data: # list of corresponding tp and mod for feature sets  
+- [pre,T2w]
+- [pre,T2w,region_1]
+- [pre,T2w,region_2]
+- [pre,T2w,region_3]
+
+mask_selection:
+- mask
+- cluster_mask
+- cluster_mask
+- cluster_mask
+
+NIFTI:  # RTSTRUCTs are not working for some special models with sub regions, in that case NIFTIs are used
+#- False
+- True
+- True
+- True
+
+models: # list of all models in this study
+#- response_pre_T2w_fbn
+- response_pre_T2w_fbsp
+#- response_pre_T2w_subregion_fbn
+- response_pre_T2w_subregion_fbsp
+
+special_features: False

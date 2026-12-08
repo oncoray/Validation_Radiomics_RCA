@@ -1,0 +1,111 @@
+features: # model signature
+  wavelet_coif1_lll_level_1_stat_skew:
+    table: [pre_T2w]
+    coef: 0.056
+  exp_rlm_rl_entr_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: 0.045
+  wavelet_coif1_hhl_level_1_rlm_glnu_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: 0.043
+  wavelet_coif1_hll_level_1_stat_mean:
+    table: [pre_T2w]
+    coef: 0.017
+  exp_szm_zs_entr_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: 0.012
+  wavelet_coif1_lhl_level_1_stat_mean:
+    table: [pre_T2w]
+    coef: 0.009
+  wavelet_coif1_llh_level_1_stat_skew:
+    table: [pre_T2w]
+    coef: -0.003
+  exp_stat_skew:
+    table: [pre_T2w]
+    coef: -0.006
+  wavelet_coif1_hhl_level_1_szm_lze_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.023
+  wavelet_coif1_hhl_level_1_szm_lzhge_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.043
+  wavelet_coif1_llh_level_1_szm_lzhge_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.061
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: response_ypTypN
+outcome_var: [response_ypTypN]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+best result: 0.912
+95%-CI: [0.827,0.964]
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: null
+  image_normalisation: Standardisation
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [stat,glszm,glrlm]
+  filters: [Wavelet,exponential]
+  n_features: 11
+  feature_normalisation: null
+  robustness_test: multiple ROIs
+  variance_test: variance threshold algorithm <0.8
+  redundancy_test:  [LASSO, PCA]
+  model_hyperparameter: yes
+
+reference_model: KNearestNeighbors
+
+models: 
+  LogisticRegression:
+    study_result: 0.801 # documented performance in the study
+    95%_CI: [0.696,0.882]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: l2
+      solver: liblinear
+      random_state: 42
+
+  RandomForest:
+    study_result: 0.912 # documented performance in the study
+    95%_CI: [0.827,0.964]
+    type: simple
+    class: sklearn.ensemble.RandomForestClassifier
+    params:
+      n_estimators: 15
+      random_state: 42
+
+  KNearestNeighbors:
+    study_result: 0.945 # documented performance in the study
+    95%_CI: [0.870,0.984]
+    type: simple
+    class: sklearn.neighbors.KNeighborsClassifier
+    params:
+      n_neighbors: 5 
+
+  DecisionTree:
+    study_result: 0.870 # documented performance in the study
+    95%_CI: [0.775,0.935]
+    type: simple
+    class: sklearn.tree.DecisionTreeClassifier
+    params:
+      criterion: gini
+

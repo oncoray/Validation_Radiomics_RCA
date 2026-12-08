@@ -1,0 +1,17 @@
+clinical_data: [cT,age] # if any data is used beside radiomic features
+
+exclusion_criteria: 
+  therapy: [RCTx,RCTx_Proton] # only include therapies in this list
+  RTx_finished: 0 # exclude all patients for which RTx was not finished (=0)
+  CTx_finished: 0 # exclude all patients for which CTx was not finished (=0)
+  days_img_to_rtx: 60 # maximal number of days between imaging and start of RTx that is allowed for inclusion
+  days_rtx_to_op: 180 # maximal number of days between RTx and surgery that is allowed for inclusion
+  #SliceThickness: 6 # maximual slice thickness that is allowed for inclusion
+  cM: 1 # exclude patients with distant metastases (=1)
+  Dose: 30 # minimal dose that is allowed for inclusion
+  #histology: [0] # only include listed histologies
+  #Plane: [transversal]# only include listed planes
+outcomes: # evaluated
+  response_TRG: 4 # threshold for separation of response. Mainly pCR (1,2,3 vs 4) or good/bad response (1,2 vs 3,4)
+  #response_ypTypN: [0,0] # threshold for separation of response. The entries of the list correspond to ypT and ypN, respectively.
+

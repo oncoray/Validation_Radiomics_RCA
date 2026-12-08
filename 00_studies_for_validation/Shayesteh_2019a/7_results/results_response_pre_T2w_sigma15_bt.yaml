@@ -1,0 +1,19 @@
+best_model: NaiveBayesianNetwork
+metrics_score: 49.2
+models:
+  NaiveBayesianNetwork:
+    AUC: 0.445
+    AUC_CI-95%:
+    - 0.29
+    - 0.586
+    AUPR: 0.143
+    AUPR_CI-95%:
+    - 0.076
+    - 0.249
+    AUPR_norm: 1.025
+    AUPR_norm_CI-95%:
+    - 0.742
+    - 1.634
+n_patients: 236
+positive_class_ratio: 0.14
+replicable_models: []

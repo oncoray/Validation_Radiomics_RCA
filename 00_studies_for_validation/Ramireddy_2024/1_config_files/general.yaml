@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1007/s12029-024-01073-z
+  observed_outcome: [response]
+  study_name: Ramireddy
+  test size: 30
+  test_type: internal
+  training_size: 120
+  year: 2024
+
+Preprocessing and Features:
+  IBSI: compliant # 
+  binning: fixed bin width
+  dimension: 2D
+  feature_extraction_software: PyRadiomics
+  feature_families: [stat, morph, glcm, glrlm, glszm, ngldm, ngtdm]
+  filters: [wavelet, LoG]
+  image_normalisation: z_score*100
+  image_rescaling: 2mm-isotropic
+  num_or_size_bins: 32
+  segmentation: [tumour]
+
+Models and results:
+  model_software: sklearn
+  models: [SVM, LogisticRegression, RandomForest, MultiLayerPerceptron]
+  evaluation_metric: AUC
+  best result: 0.621
+  95%-CI: [0.620, 0.622]
+  signature_feature_families: [stat, ngldm, glszm]
+  signature_filters: []

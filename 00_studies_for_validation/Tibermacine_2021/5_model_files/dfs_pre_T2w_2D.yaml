@@ -1,0 +1,68 @@
+features: # model signature
+  square_rlm_glnu_2d_avg_fbsp_w20.0:
+    table: [pre_T2w_2D_largest_slice]
+  wavelet_coif1_ll_level_1_stat_p90:
+    table: [pre_T2w_2D_largest_slice]
+  wavelet_coif1_ll_level_1_stat_mean:
+    table: [pre_T2w_2D_largest_slice]
+  wavelet_coif1_ll_level_1_stat_rms:
+    table: [pre_T2w_2D_largest_slice]
+  wavelet_coif1_ll_level_1_szm_zs_entr_2d_fbsp_w20.0:
+    table: [pre_T2w_2D_largest_slice]
+  sqrt_stat_p90:
+    table: [pre_T2w_2D_largest_slice] 
+  lgrthm_stat_median:
+    table: [pre_T2w_2D_largest_slice]
+  exp_stat_p10:
+    table: [pre_T2w_2D_largest_slice]
+  lbp_2d_d1.0_stat_iqr:
+    table: [pre_T2w_2D_largest_slice]
+
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: survival_dfs_classifier
+outcome_var: [event_dfs] # outcomes that are evaluated and event indicator at the last position
+metrics: [AUC]
+
+category: survival
+task: classification
+endpoint: disease_free_survival
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: largest slice
+  resampling: 1mm-isotropic
+  image_normalisation: range 256
+  binning_method: fbs
+  bins: 20
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [stat,glszm,glrlm]
+  filters: [wavelet,square_root,square,exponential,logarithm,lbp]
+  n_features: 9
+  feature_normalisation: null
+  robustness_test: null
+  variance_test: variance threshold
+  redundancy_test:  [correlation, gini index]
+  model_hyperparameter: not mentioned
+
+reference_model: RandomForest
+
+models: 
+  RandomForest:
+    study_result: 0.73 # documented performance in the study
+    95%_CI: [0.67,0.79]
+    type: simple
+    class: sklearn.ensemble.RandomForestClassifier
+    params:
+      random_state: 42
+

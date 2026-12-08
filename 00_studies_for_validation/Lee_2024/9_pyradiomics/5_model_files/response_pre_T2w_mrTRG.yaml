@@ -1,0 +1,97 @@
+features: # model signature
+  original_ngtdm_Complexity:
+    table: [pre_T2w]
+    
+  original_gldm_LargeDependenceHighGrayLevelEmphasis:
+    table: [pre_T2w]
+    
+  original_ngtdm_Strength:
+    table: [pre_T2w]
+
+  original_gldm_DependenceNonUniformity:
+    table: [pre_T2w]
+    
+  original_gldm_LargeDependenceEmphasis:
+    table: [pre_T2w]
+    
+  original_gldm_HighGrayLevelEmphasis:
+    table: [pre_T2w]    
+
+  original_ngtdm_Coarseness:
+    table: [pre_T2w]
+
+  original_gldm_LargeDependenceLowGrayLevelEmphasis:
+    table: [pre_T2w]
+    
+  original_gldm_SmallDependenceEmphasis:
+    table: [pre_T2w]
+    
+  original_gldm_LowGrayLevelEmphasis:
+    table: [pre_T2w]    
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: min_max # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: good_response
+best result: 0.74
+95%-CI: [0.66,0.81]
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: False 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [ngldm, ngtdm]
+  filters: []
+  n_features: 10
+  feature_normalisation: min_max
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [PCA]
+  model_hyperparameter: not mentioned
+
+
+reference_model: BaggedTree
+
+models: 
+  BaggedTree:
+    study_result: 0.74 # documented performance in the study
+    95%_CI: [0.66,0.81]
+    type: simple
+    class: sklearn.ensemble.BaggingClassifier
+    params:
+      random_state: 42
+
+  SubSpaceDiscriminant:
+    study_result: 0.68 # documented performance in the study
+    95%_CI: [0.61,0.77]
+    type: simple
+    class: sklearn.ensemble.BaggingClassifier
+    params:
+      estimator: sklearn.discriminant_analysis.LinearDiscriminantAnalysis
+      random_state: 42
+
+  LogisticRegression:
+    study_result: 0.67 # documented performance in the study
+    95%_CI: [0.59,0.75]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42

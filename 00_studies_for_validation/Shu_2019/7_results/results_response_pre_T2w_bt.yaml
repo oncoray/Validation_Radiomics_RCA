@@ -1,0 +1,32 @@
+best_model: SingleFeature
+metrics_score: 43.7
+models:
+  IdenticalModel:
+    AUC: 0.578
+    AUC_CI-95%:
+    - 0.459
+    - 0.684
+    AUPR: 0.188
+    AUPR_CI-95%:
+    - 0.113
+    - 0.278
+    AUPR_norm_CI-95%:
+    - 0.942
+    - 1.779
+    AUP_normalised: 1.328
+  SingleFeature:
+    AUC: 0.579
+    AUC_CI-95%:
+    - 0.424
+    - 0.735
+    AUPR: 0.215
+    AUPR_CI-95%:
+    - 0.11
+    - 0.35
+    AUPR_norm: 1.54
+    AUPR_norm_CI-95%:
+    - 0.986
+    - 2.519
+n_patients: 233
+positive_class_ratio: 0.142
+replicable_models: []

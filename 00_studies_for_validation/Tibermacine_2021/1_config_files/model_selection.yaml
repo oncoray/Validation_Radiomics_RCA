@@ -1,0 +1,12 @@
+feature_set: # list of pre-RT image sequences that is required  
+- pre_T2w_2D_largest_slice
+- pre_T2w_3D
+image_data: # list of corresponding tp and mod for feature sets  
+- [pre,T2w]
+- [pre,T2w]
+
+models: # list of all models in this study
+- dfs_pre_T2w_2D
+- dfs_pre_T2w_3D
+
+special_features: False

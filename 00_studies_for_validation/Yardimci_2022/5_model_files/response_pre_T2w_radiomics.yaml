@@ -1,0 +1,63 @@
+features: # model signature
+  wavelet_coif1_lll_level_1_stat_energy:
+    table: [pre_T2w]
+  wavelet_coif1_llh_level_1_szm_glnu_3d_fbn_n32:
+    table: [pre_T2w]
+  log_s_6.0_stat_min:
+    table: [pre_T2w]
+  wavelet_coif1_llh_level_1_rlm_rlnu_3d_avg_fbn_n32:
+    table: [pre_T2w]
+  wavelet_coif1_lll_level_1_cm_clust_shade_d1_3d_avg_fbn_n32:
+    table: [pre_T2w]
+  wavelet_coif1_hlh_level_1_rlm_rlnu_3d_avg_fbn_n32:
+    table: [pre_T2w]    
+  log_s_6.0_szm_lzhge_3d_fbn_n32:
+    table: [pre_T2w]    
+  log_s_6.0_ngl_hdhge_d1_a0.0_3d_fbn_n32:
+    table: [pre_T2w]    
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: standardisation
+  binning_method: fbn
+  bins: 32
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [stat,glcm,glszm,glrlm,ngldm]
+  filters: [Wavelet,LoG]
+  n_features: 8
+  feature_normalisation: z-score
+  robustness_test: multiple ROIs/ROI augmentation
+  variance_test: null
+  redundancy_test:  [pearson correlation,Relief]
+  model_hyperparameter: not mentioned
+
+reference_model: RandomForest
+
+models: 
+  RandomForest:
+    study_result: 0.705 # documented performance in the study
+    95%_CI: [0.408,0.956]
+    type: simple
+    class: sklearn.ensemble.RandomForestClassifier
+    params:
+      n_estimators: 100
+      random_state: 42

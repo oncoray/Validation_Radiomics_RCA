@@ -1,0 +1,45 @@
+best_model: SubSpaceDiscriminant
+metrics_score: 66.0
+models:
+  BaggedTree:
+    AUC: 0.524
+    AUC_CI-95%:
+    - 0.411
+    - 0.633
+    AUPR: 0.392
+    AUPR_CI-95%:
+    - 0.278
+    - 0.514
+    AUPR_norm: 1.116
+    AUPR_norm_CI-95%:
+    - 0.9
+    - 1.397
+  LogisticRegression:
+    AUC: 0.544
+    AUC_CI-95%:
+    - 0.428
+    - 0.653
+    AUPR: 0.424
+    AUPR_CI-95%:
+    - 0.299
+    - 0.557
+    AUPR_norm: 1.209
+    AUPR_norm_CI-95%:
+    - 0.934
+    - 1.555
+  SubSpaceDiscriminant:
+    AUC: 0.547
+    AUC_CI-95%:
+    - 0.424
+    - 0.661
+    AUPR: 0.429
+    AUPR_CI-95%:
+    - 0.299
+    - 0.566
+    AUPR_norm: 1.222
+    AUPR_norm_CI-95%:
+    - 0.94
+    - 1.576
+n_patients: 233
+positive_class_ratio: 0.352
+replicable_models: []

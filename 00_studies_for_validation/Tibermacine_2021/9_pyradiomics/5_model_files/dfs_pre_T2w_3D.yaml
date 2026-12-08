@@ -1,0 +1,67 @@
+features: # model signature
+  stat_min:
+    table: [pre_T2w_3D]
+  stat_range:
+    table: [pre_T2w_3D]
+  wavelet_coif1_hll_level_1_rlm_lrhge_3d_avg_fbsp_w20.0:
+    table: [pre_T2w_3D]
+  sqrt_ngt_complexity_3d_fbsp_w20.0:
+    table: [pre_T2w_3D]
+  exp_szm_lzlge_3d_fbsp_w20.0:
+    table: [pre_T2w_3D]
+  lbp_3d_d1.0_stat_p90:
+    table: [pre_T2w_3D]
+  lbp_3d_d1.0_stat_median:
+    table: [pre_T2w_3D]
+  lbp_3d_d1.0_ngl_dc_var_d1_a0.0_3d_fbsp_w20.0:
+    table: [pre_T2w_3D]
+  lbp_3d_d1.0_ngl_hde_d1_a0.0_3d_fbsp_w20.0:
+    table: [pre_T2w_3D]     
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: survival_dfs_classifier
+outcome_var: [event_dfs] # outcomes that are evaluated and event indicator at the last position
+metrics: [AUC]
+
+category: survival
+task: classification
+endpoint: disease_free_survival
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: False
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: range 256
+  binning_method: fbs
+  bins: 20
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [stat,glszm,glrlm,ngldm,ngtdm]
+  filters: [wavelet,square_root,exponential,lbp]
+  n_features: 9
+  feature_normalisation: null
+  robustness_test: null
+  variance_test: variance threshold
+  redundancy_test:  [correlation, gini index]
+  model_hyperparameter: not mentioned
+
+reference_model: RandomForest
+
+models: 
+  RandomForest:
+    study_result: 0.67 # documented performance in the study
+    95%_CI: [0.58,0.76]
+    type: simple
+    class: sklearn.ensemble.RandomForestClassifier
+    params:
+      random_state: 42
+

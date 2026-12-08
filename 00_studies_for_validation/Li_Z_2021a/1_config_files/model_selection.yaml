@@ -1,0 +1,10 @@
+feature_set: # list of pre-RT image sequences that is required  
+- pre_T2w
+image_data: # list of corresponding tp and mod for feature sets  
+- [pre,T2w]
+
+models: # list of all models in this study
+#- response_pre_T2w_TRG
+- response_pre_T2w_pCR
+- response_pre_T2w_TRG
+special_features: False

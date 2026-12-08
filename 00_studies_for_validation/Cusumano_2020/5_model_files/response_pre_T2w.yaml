@@ -1,0 +1,63 @@
+features: # model signature
+  FD_max_0_50:
+    table: [pre_T2w]
+    coef: -0.507 
+  RLM_glnu_0_50:
+    table: [pre_T2w]
+    coef: -0.621
+  stat_energy:
+    table: [pre_T2w]
+    coef: -1.393
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+intercept: -1.59 # intercept of the model
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+best result: 0.72
+95%-CI: []
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+
+information_preprocessing: # for further evaluation
+  software: Moddicom
+  segmentation: tumor
+  dimension: 2D
+  resampling: 0.7mm-planar
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbn # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 32 # same as used_binning_method
+  feature_families: [stat,glrlm, fractal_dimension]
+  filters: [binary_filter]
+  n_features: 3
+  feature_normalisation: z-score
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [univariat]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    best_model: True # is it the best model within the study
+    study_result: 0.72 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+

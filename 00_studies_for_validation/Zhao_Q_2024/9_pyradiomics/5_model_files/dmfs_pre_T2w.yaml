@@ -1,0 +1,86 @@
+features: # model signature
+  wavelet-HLH_firstorder_Skewness:
+    table: [pre_T2w]
+
+  log-sigma-3-0-mm-3D_firstorder_Kurtosis:
+    table: [pre_T2w]
+
+  log-sigma-2-0-mm-3D_ngtdm_Busyness:
+    table: [pre_T2w]
+
+  lbp-3D-k_gldm_DependenceNonUniformityNormalized:
+    table: [pre_T2w]
+
+  wavelet-HHH_glcm_ClusterShade:
+    table: [pre_T2w]
+
+  log-sigma-2-0-mm-3D_glszm_LargeAreaLowGrayLevelEmphasis:
+    table: [pre_T2w]
+
+  # lbp-3D-m1_firstorder_Range:
+  #   table: [pre_T2w]
+
+  log-sigma-3-0-mm-3D_glcm_ClusterShade:
+    table: [pre_T2w]
+
+  lbp-3D-m1_gldm_DependenceVariance:
+    table: [pre_T2w]
+
+  log-sigma-3-0-mm-3D_firstorder_Skewness:
+    table: [pre_T2w]
+
+  # lbp-3D-m1_firstorder_Maximum:
+  #   table: [pre_T2w]
+
+  cT:
+    table: [clinical]
+  ypN:
+    table: [clinical]
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: False # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: survival_dmfs
+outcome_var: [event_time, 3_yrs_dmfs,event_dmfs] # outcomes that are evaluated and event indicator at the last position
+metrics: [c_index, AUC]
+
+category: survival
+task: survival_analysis
+endpoint: distant_metastases_free_survival
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: null
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [stat,glcm,glszm,ngldm,ngtdm,clinical]
+  filters: [wavelet,LoG]
+  n_features: 4
+  feature_normalisation: null
+  robustness_test: multiple ROIs/ROI augmentation
+  variance_test: null
+  redundancy_test:  [pearson correlation, LASSO]
+  model_hyperparameter: not mentioned
+
+reference_model: CoxRegression
+
+models: 
+  CoxRegression:
+    study_result: 0.802 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: sksurv.linear_model.CoxPHSurvivalAnalysis
+    params:
+      alpha: 0
+

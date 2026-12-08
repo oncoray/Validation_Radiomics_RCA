@@ -1,0 +1,58 @@
+best_model: IdenticalModel
+metrics_score: .nan
+models:
+  CoxRegression:
+    1_yrs_dfs:
+      CI-95%:
+      - 0.151
+      - 0.891
+      metric: AUC
+      result: 0.584
+    2_yrs_dfs:
+      CI-95%:
+      - 0.242
+      - 0.796
+      metric: AUC
+      result: 0.568
+    3_yrs_dfs:
+      CI-95%:
+      - 0.253
+      - 0.762
+      metric: AUC
+      result: 0.581
+    event_time:
+      CI-95%:
+      - 0.313
+      - 0.674
+      metric: c_index
+      result: 0.546
+  IdenticalModel:
+    1_yrs_dfs:
+      CI-95%:
+      - 0.463
+      - 0.798
+      metric: AUC
+      result: 0.658
+    2_yrs_dfs:
+      CI-95%:
+      - 0.501
+      - 0.744
+      metric: AUC
+      result: 0.629
+    3_yrs_dfs:
+      CI-95%:
+      - 0.532
+      - 0.736
+      metric: AUC
+      result: 0.643
+    event_time:
+      CI-95%:
+      - 0.518
+      - 0.667
+      metric: c_index
+      result: 0.594
+n_patients: 208
+replicable_models:
+- IdenticalModel
+- IdenticalModel
+- IdenticalModel

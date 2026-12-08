@@ -1,0 +1,53 @@
+features: # model signature
+  original_firstorder_Energy:
+    table: [pre_T2w]
+    coef: -1
+
+
+intercept: 0 # intercept of the model, actually not important
+feature_normalisation: False # Are features normalized before usage
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: Anolysis Kit (GE)
+  segmentation: tumor
+  dimension: largest slice
+  resampling: null
+  image_normalisation: null
+  binning_method: not needed
+  bins: not needed
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [stat]
+  filters: []
+  n_features: 1
+  feature_normalisation: null
+  robustness_test: multiple ROIs/ROI augmentation
+  variance_test: null
+  redundancy_test:  [univariat analysis]
+  model_hyperparameter: not needed
+
+reference_model: SingleFeature
+
+models: 
+  SingleFeature:
+    study_result: 0.751 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+
+

@@ -1,0 +1,10 @@
+feature_set: # list of pre-RT image sequences that is required  
+- pre_T2w
+image_data: # list of corresponding tp and mod for feature sets  
+- [pre,T2w]
+
+models: # list of all models in this study
+- dmfs_pre_T2w
+- dmfs_pre_T2w_clinical
+
+special_features: False

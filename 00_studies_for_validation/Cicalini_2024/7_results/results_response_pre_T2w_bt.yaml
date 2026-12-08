@@ -1,0 +1,19 @@
+best_model: KNearestNeighbors
+metrics_score: 54.3
+models:
+  KNearestNeighbors:
+    AUC: 0.566
+    AUC_CI-95%:
+    - 0.457
+    - 0.673
+    AUPR: 0.424
+    AUPR_CI-95%:
+    - 0.304
+    - 0.55
+    AUPR_norm: 1.194
+    AUPR_norm_CI-95%:
+    - 0.968
+    - 1.512
+n_patients: 228
+positive_class_ratio: 0.355
+replicable_models: []

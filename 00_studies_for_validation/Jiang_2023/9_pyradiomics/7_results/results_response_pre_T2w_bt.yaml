@@ -1,0 +1,59 @@
+best_model: LogisticRegression
+metrics_score: .nan
+models:
+  GradientBoosted:
+    AUC: 0.52
+    AUC_CI-95%:
+    - 0.412
+    - 0.626
+    AUPR: 0.394
+    AUPR_CI-95%:
+    - 0.273
+    - 0.537
+    AUPR_norm: 1.131
+    AUPR_norm_CI-95%:
+    - 0.884
+    - 1.436
+  KNearestNeighbors:
+    AUC: 0.551
+    AUC_CI-95%:
+    - 0.437
+    - 0.661
+    AUPR: 0.411
+    AUPR_CI-95%:
+    - 0.292
+    - 0.54
+    AUPR_norm: 1.183
+    AUPR_norm_CI-95%:
+    - 0.951
+    - 1.525
+  LogisticRegression:
+    AUC: 0.619
+    AUC_CI-95%:
+    - 0.501
+    - 0.723
+    AUPR: 0.491
+    AUPR_CI-95%:
+    - 0.349
+    - 0.636
+    AUPR_norm: 1.413
+    AUPR_norm_CI-95%:
+    - 1.078
+    - 1.807
+  SupportVectorMachine:
+    AUC: 0.532
+    AUC_CI-95%:
+    - 0.421
+    - 0.644
+    AUPR: 0.444
+    AUPR_CI-95%:
+    - 0.303
+    - 0.578
+    AUPR_norm: 1.278
+    AUPR_norm_CI-95%:
+    - 0.964
+    - 1.64
+n_patients: 235
+positive_class_ratio: 0.349
+replicable_models:
+- LogisticRegression

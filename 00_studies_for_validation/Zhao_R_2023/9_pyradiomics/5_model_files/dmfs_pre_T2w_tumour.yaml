@@ -1,0 +1,82 @@
+features: # model signature
+  wavelet-HHL_glszm_SmallAreaHighGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    coef: 0.325
+  log-sigma-2-0-mm-3D_glcm_MCC:
+    table: [pre_T2w_tumour]
+    coef: 0.3125
+  wavelet-LLH_firstorder_Maximum:
+    table: [pre_T2w_tumour]
+    coef: 0.1875
+  original_glszm_SmallAreaHighGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    coef: 0.1
+  wavelet-LLL_gldm_LargeDependenceLowGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    coef: -0.05
+  log-sigma-2-0-mm-3D_firstorder_10Percentile:
+    table: [pre_T2w_tumour]
+    coef: -0.0625
+  log-sigma-2-0-mm-3D_glcm_ClusterShade:
+    table: [pre_T2w_tumour]
+    coef: -0.1
+  wavelet-LHL_firstorder_Skewness:
+    table: [pre_T2w_tumour]
+    coef: -0.1625
+  wavelet-LHH_glszm_SmallAreaHighGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    coef: -0.175
+  wavelet-HHH_firstorder_Skewness:
+    table: [pre_T2w_tumour]
+    coef: -0.425
+  wavelet-HLH_glszm_SizeZoneNonUniformity:
+    table: [pre_T2w_tumour]
+    coef: -0.55    
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: survival_dmfs
+outcome_var: [event_time,1_yrs_dmfs,3_yrs_dmfs,5_yrs_dmfs,event_dmfs] # outcomes that are evaluated and event indicator at the last position
+metrics: [c_index, AUC, AUC,AUC]
+
+category: survival
+task: survival_analysis
+endpoint: distant_metastases_free_survival
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: standardisation
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [stat,glcm,glszm,ngldm]
+  filters: [wavelet,LoG]
+  n_features: 11
+  feature_normalisation: z-score
+  robustness_test: multiple ROIs/ROI augmentation
+  variance_test: null
+  redundancy_test:  [univariate analysis, spearman correlation, LASSO]
+  model_hyperparameter: not needed
+
+reference_model: CoxRegression
+
+models: 
+  CoxRegression:
+    study_result: 0.687 # documented performance in the study
+    95%_CI: [0.585,0.789]
+    type: simple
+    class: sksurv.linear_model.CoxPHSurvivalAnalysis
+    params:
+      alpha: 0
+

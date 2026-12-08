@@ -1,0 +1,29 @@
+General:
+  DOI: 10.3390/diagnostics13152573
+  observed_outcome: [response]
+  study_name: Santini
+  test size: 0
+  test_type: none
+  training_size: 38
+  year: 2023
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: not mentioned
+  dimension: 3D
+  feature_extraction_software: Slicer (PyRadiomics)
+  feature_families: [stat, morph, glcm, glrlm, glszm, ngldm, ngtdm]
+  filters: []
+  image_normalisation: not mentioned
+  image_rescaling: not mentioned
+  num_or_size_bins: not mentioned
+  segmentation: [tumour]
+
+Models and results:
+  model_software: scikit-learn
+  models: [LogisticRegression]
+  evaluation_metric: AUC
+  best result: 0.89
+  95%-CI: [0.78,1]
+  signature_feature_families: [morph, ngldm, glszm, ngtdm]
+  signature_filters: []

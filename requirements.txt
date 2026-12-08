@@ -1,0 +1,20 @@
+# Main validation and analysis environment
+# Python 3.11.15
+# Install with: python -m pip install -r requirements.txt
+# PyRadiomics feature extraction uses a separate environment.
+
+numpy==2.4.4
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.6.1
+scikit-survival==0.24.1
+scikit-image==0.26.0
+lifelines==0.30.3
+mirp==2.4.0
+matplotlib==3.10.8
+seaborn==0.13.2
+papermill==2.7.0
+joblib==1.5.3
+pyyaml==6.0.3
+openpyxl==3.1.5
+ipykernel==7.2.0

@@ -1,0 +1,29 @@
+General:
+  DOI: 10.3390/cancers12071894
+  observed_outcome: [response]
+  study_name: Petresc
+  test size: 23
+  test_type: internal
+  training_size: 44
+  year: 2020
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: fixed_bin_width
+  dimension: 3D
+  feature_extraction_software: PyRadiomics
+  feature_families: [first order, morph,glcm,glrm,glszm,gldm]
+  filters: [LoG,wavelet]
+  image_normalisation: Standardization
+  image_rescaling: 2mm - isotropic
+  num_or_size_bins: 5
+  segmentation: [tumour]
+
+Models and results:
+  model_software: [SPSS,R]
+  models: [LogisticRegression]
+  evaluation_metric: AUC
+  best result: 0.8
+  95%-CI: [0.58,0.94]
+  signature_feature_families: [ngtdm,glcm,glszm,gldm]
+  signature_filters: [LoG,wavelet]

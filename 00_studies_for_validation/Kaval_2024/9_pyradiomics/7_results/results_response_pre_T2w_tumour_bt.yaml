@@ -1,0 +1,19 @@
+best_model: LightGradientBoostedMachine
+metrics_score: .nan
+models:
+  LightGradientBoostedMachine:
+    AUC: 0.566
+    AUC_CI-95%:
+    - 0.415
+    - 0.724
+    AUPR: 0.225
+    AUPR_CI-95%:
+    - 0.104
+    - 0.396
+    AUPR_norm: 1.62
+    AUPR_norm_CI-95%:
+    - 0.918
+    - 2.93
+n_patients: 242
+positive_class_ratio: 0.14
+replicable_models: []

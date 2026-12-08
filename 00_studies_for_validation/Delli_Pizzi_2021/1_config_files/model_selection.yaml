@@ -1,0 +1,10 @@
+feature_set: # list of pre-RT image sequences that is required  
+- pre_T2w_1mm
+- pre_T2w_2mm
+image_data: # list of post-RT image sequences that is required  
+- [pre,T2w]
+- [pre,T2w]
+models: # list of all models in this study
+- response_pre_T2w
+
+special_features: False

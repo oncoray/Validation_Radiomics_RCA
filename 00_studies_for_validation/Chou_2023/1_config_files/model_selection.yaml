@@ -1,0 +1,15 @@
+feature_set: # list of pre-RT image sequences that are required  
+- pre_T2w
+image_data: # list of post-RT image sequences that are required  
+- [pre,T2w]
+
+mask_selection:
+- mask
+
+NIFTI:  # RTSTRUCTs are not working for some special models with sub regions, in that case NIFTIs are used
+- False
+
+models: # list of all models in this study
+- response_pre_T2w
+
+special_features: False

@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1002/jmri.29396
+  observed_outcome: [survival_os_classification]
+  study_name: Guo
+  test size: 33
+  test_type: internal
+  training_size: 133
+  year: 2024
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: not mentioned
+  dimension: 3D
+  feature_extraction_software: PyRadiomics
+  feature_families: [shape, first order, glcm, gldm, glrlm, glszm, ngtdm]
+  filters: [LoG, exponential, gradient, square root, wavelet]
+  image_normalisation: not mentioned
+  image_rescaling: 3mm-isotropic
+  num_or_size_bins: not mentioned
+  segmentation: [tumour, mesorectum]
+
+Models and results:
+  model_software: scikit-learn
+  models: [LogisticRegression, SupportVectorMachine, RandomForest, KNearestNeighbor, GradientBoosted]
+  evaluation_metric: AUC
+  best result: 0.813
+  95%-CI: [0.664,0.963]
+  signature_feature_families: [ngtdm, first order, glcm, glrlm, glszm]
+  signature_filters: [LoG, wavelet]

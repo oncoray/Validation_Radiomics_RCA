@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1016/j.acra.2023.09.007
+  observed_outcome: [response]
+  study_name: Zhao
+  test size: 69
+  test_type: internal
+  training_size: 161
+  year: 2024
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: not mentioned
+  dimension: 3D
+  feature_extraction_software: RadCloud PLatform-PyRadiomics
+  feature_families: [stat, morph, glcm, glrlm, glszm, ngtdm]
+  filters: [LoG, wavelet]
+  image_normalisation: Standardization
+  image_rescaling: 1mm-isotropic
+  num_or_size_bins: not mentioned
+  segmentation: [tumour, peritumoral region]
+
+Models and results:
+  model_software: not mentioned
+  models: [CoxPH]
+  evaluation_metric: C-Index
+  best result: 0.703
+  95%-CI: [0.589,0.817]
+  signature_feature_families: [stat, glcm, glszm, ngldm]
+  signature_filters: [LoG, wavelet]

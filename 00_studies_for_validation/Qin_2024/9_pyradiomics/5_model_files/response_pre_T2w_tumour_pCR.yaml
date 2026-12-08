@@ -1,0 +1,95 @@
+features: # model signature
+  wavelet-HLL_glszm_SmallAreaLowGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    coef: -0.0355
+  wavelet-HLH_firstorder_Mean:
+    table: [pre_T2w_tumour]
+    coef: -0.0281
+  wavelet-LLL_glszm_ZoneEntropy:
+    table: [pre_T2w_tumour]
+    coef: -0.0198
+  log-sigma-0-5-mm-3D_glszm_ZoneEntropy:
+    table: [pre_T2w_tumour]
+    coef: -0.0171
+  log-sigma-2-0-mm-3D_firstorder_Maximum:
+    table: [pre_T2w_tumour]
+    coef: -0.017
+  log-sigma-1-0-mm-3D_firstorder_Maximum:
+    table: [pre_T2w_tumour]
+    coef: -0.0064
+  original_shape_Maximum3DDiameter:
+    table: [pre_T2w_tumour]
+    coef: -0.0042
+  wavelet-HLH_gldm_SmallDependenceLowGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    coef: 0.0023
+  log-sigma-2-0-mm-3D_glszm_ZonePercentage:
+    table: [pre_T2w_tumour]
+    coef: 0.0024
+  wavelet-LHL_gldm_SmallDependenceLowGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    coef: 0.0047
+  log-sigma-1-0-mm-3D_glrlm_ShortRunLowGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    coef: 0.0171
+  log-sigma-4-0-mm-3D_gldm_SmallDependenceHighGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    coef: 0.0208
+  wavelet-HLL_glszm_ZonePercentage:
+    table: [pre_T2w_tumour]
+    coef: 0.0227
+  log-sigma-1-0-mm-3D_gldm_SmallDependenceLowGrayLevelEmphasis:
+    table: [pre_T2w_tumour]
+    coef: 0.0373
+  wavelet-LHH_firstorder_Kurtosis:
+    table: [pre_T2w_tumour]
+    coef: 0.0416
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: pCR
+outcome_var: [pCR]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: standardisation
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 15 # same as used_binning_method
+  feature_families: [morph,stat,glszm,glrlm,ngldm]
+  filters: [wavelet,LoG]
+  n_features: 13
+  feature_normalisation: z-score
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [spearman correlation,univariat analysis,LASSO]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.669 # documented performance in the study
+    95%_CI: [0.553,0.785]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+

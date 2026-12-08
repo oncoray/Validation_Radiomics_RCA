@@ -1,0 +1,29 @@
+General:
+  DOI: 10.3390/cancers14092231
+  observed_outcome: [response]
+  study_name: Filitto
+  test size: 0
+  test_type: none
+  training_size: 39
+  year: 2022
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: not mentioned
+  dimension: [2D,3D]
+  feature_extraction_software: PyRadiomics
+  feature_families: [first order, shape, glcm, glrlm, glszm, gldm]
+  filters: []
+  image_normalisation: Min-Max-Scaling
+  image_rescaling: not mentioned
+  num_or_size_bins: not mentioned
+  segmentation: [tumour]
+
+Models and results:
+  model_software: scikit-learn
+  models: [SupportVectorMachine]
+  evaluation_metric: AUC
+  best result: 0.89
+  95%-CI: []
+  signature_feature_families: [shape, first order, glcm, gldm]
+  signature_filters: [exponential, wavelet]

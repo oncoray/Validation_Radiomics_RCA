@@ -1,0 +1,58 @@
+features: # model signature
+  skewness_of_entropy:
+    table: [pre_T2w]
+    coef: 1
+
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: False # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: response_TRG
+outcome_var: [response_TRG]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: good_response
+best result: 0.9
+95%-CI: [0.73,0.96]
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+
+
+information_preprocessing: # for further evaluation
+  software: null
+  segmentation: tumor
+  dimension: 3D
+  resampling: null
+  image_normalisation: null
+  binning_method: not needed
+  bins: null
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [stat]
+  filters: [skewness_map]
+  n_features: 1
+  feature_normalisation: null
+  robustness_test: null
+  variance_test: null
+  redundancy_test:  [single feature]
+  model_hyperparameter: not needed
+
+reference_model: SingleFeature
+
+models: 
+  SingleFeature:
+    study_result: 0.9
+    95%_CI: [0.73,0.96]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+

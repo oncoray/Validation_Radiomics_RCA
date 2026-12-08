@@ -1,0 +1,87 @@
+features: # model signature
+  wavelet_coif1_llh_level_1_szm_glnu_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: 0.0688
+  wavelet_coif1_lhl_level_1_ngt_contrast_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: 0.0594
+  log_s_5.0_szm_hgze_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: 0.0031
+  wavelet_coif1_hlh_level_1_szm_lgze_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.0031
+  log_s_5.0_szm_glnu_norm_3d_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.0063
+  wavelet_coif1_lhh_level_1_cm_clust_prom_d1_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.0063
+  log_s_2.0_cm_clust_prom_d1_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.0094
+  wavelet_coif1_hhh_level_1_cm_clust_tend_d1_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.0119 
+  log_s_5.0_stat_skew:
+    table: [pre_T2w]
+    coef: -0.0141 
+  rlm_lrhge_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.025 
+  wavelet_coif1_llh_level_1_rlm_rl_var_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.0281   
+  log_s_2.0_rlm_rl_var_3d_avg_fbsp_w25.0:
+    table: [pre_T2w]
+    coef: -0.05   
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: survival_os
+outcome_var: [event_os]
+metrics: [AUC]
+
+category: survival
+task: classification
+endpoint: overall_survival
+best result: 0.813
+95%-CI: [0.664,0.963]
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 3mm-isotropic
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbs # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 25 # same as used_binning_method
+  feature_families: [stat,glcm,glszm,glrlm,ngtdm]
+  filters: [Wavelet,LoG]
+  n_features: 12
+  feature_normalisation: z-score
+  robustness_test: multiple ROIs
+  variance_test: null
+  redundancy_test:  [spearman, Lasso]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.813 # documented performance in the study
+    95%_CI: [0.664,0.963]
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+

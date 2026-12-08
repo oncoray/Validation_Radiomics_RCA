@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1186/s12880-024-01474-3
+  observed_outcome: [response]
+  study_name: Lu
+  test size: 52
+  test_type: external
+  training_size: 158
+  year: 2024
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: fixed_bin_number
+  dimension: 3D
+  feature_extraction_software: uAI Research Portal
+  feature_families: [first order, shape, glcm, glrlm, glszm, ngtdm, gldm]
+  filters: [wavelet,boxmean,LoG,boxsigmaimage]
+  image_normalisation: not mentioned
+  image_rescaling: not mentioned
+  num_or_size_bins: 64
+  segmentation: [tumour]
+
+Models and results:
+  model_software: [MedCalc,R]
+  models: [LogisticRegression]
+  evaluation_metric: AUC
+  best result: 0.643
+  95%-CI: [0.452,0.834]
+  signature_feature_families: [glrlm,glszm,ngtdm, first order,gldm,]
+  signature_filters: [wavelet,boxmean,LoG,boxsigmaimage]

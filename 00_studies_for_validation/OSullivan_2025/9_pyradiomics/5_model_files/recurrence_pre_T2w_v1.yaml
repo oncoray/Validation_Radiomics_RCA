@@ -1,0 +1,59 @@
+features: # model signature
+  wavelet-HHL_glcm_ClusterShade:
+    table: [pre_T2w]
+    coef: -1.079
+  wavelet-LLL_glszm_SmallAreaHighGrayLevelEmphasis:
+    table: [pre_T2w]
+    coef: -0.844
+  wavelet-HHH_firstorder_Skewness:
+    table: [pre_T2w]
+    coef: -0.892
+
+intercept: -0.416 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: survival_recurrence
+outcome_var: [event_recurrence]
+metrics: [AUC]
+
+category: survival
+task: classification
+endpoint: recurrence
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: False 
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: null
+  binning_method: fbs
+  bins: 25
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [stat,glcm,glszm]
+  filters: [wavelet]
+  n_features: 3
+  feature_normalisation: z-score
+  robustness_test: multiple ROIs/ROI augmentation
+  variance_test: null
+  redundancy_test:  [correlation,LASSO,backward elimination]
+  model_hyperparameter: not needed
+
+reference_model: LogisticRegression
+
+models: 
+  LogisticRegression:
+    study_result: 0.77 # documented performance in the study
+    95%_CI: []
+    type: simple
+    class: sklearn.linear_model.LogisticRegression
+    params:
+      penalty: null
+      random_state: 42
+

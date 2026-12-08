@@ -1,0 +1,59 @@
+features: # model signature
+  stat_mean:
+    table: [pre_T2w]
+  stat_var:
+    table: [pre_T2w]
+  stat_p10:
+    table: [pre_T2w]
+  rlm_rlnu_2d_avg_fbn_n32:
+    table: [pre_T2w]
+  wavelet_haar_ll_level_1_invar_stat_energy:
+    table: [pre_T2w]  
+  wavelet_haar_ll_level_3_invar_stat_energy:
+    table: [pre_T2w]    
+
+  
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: False # Model parameters are shown in the paper
+
+outcome: response_ypTypN
+outcome_var: [response_ypTypN]
+metrics: [AUC]
+
+category: response
+task: classification
+endpoint: complete_response
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+information_preprocessing: # for further evaluation
+  software: MaZda 
+  segmentation: tumor
+  dimension: largest slice
+  resampling: null
+  image_normalisation: null
+  binning_method: null
+  bins: null
+  used_binning_method: fbn # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: 32 # same as used_binning_method
+  feature_families: [stat,glrlm]
+  filters: [wavelet]
+  n_features: 6
+  feature_normalisation: null
+  robustness_test: multiple ROIs/ROI augmentation
+  variance_test: null
+  redundancy_test:  [LASSO]
+  model_hyperparameter: not mentioned
+# This one is done in MaZda. Not sure if features are actually comparable
+
+reference_model: CombinedSVM
+
+models: 
+  CombinedSVM:
+    study_result: 0.875 # documented performance in the study
+    95%_CI: [0.748,0.994]
+    type: special # simple or special in case the standard pipeline needs some irregular adjustments
+

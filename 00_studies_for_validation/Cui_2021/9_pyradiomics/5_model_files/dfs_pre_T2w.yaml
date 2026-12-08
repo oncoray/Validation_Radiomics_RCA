@@ -1,0 +1,57 @@
+features: # model signature
+  original_glszm_SizeZoneNonUniformityNormalized:
+    table: [pre_T2w]
+    coef: -0.46
+
+ 
+
+intercept: 0 # intercept of the model, actually not important
+
+feature_normalisation: z_score # Are features normalized before usage
+
+exact_parameter: True # Model parameters are shown in the paper
+
+outcome: DFS_survival # points to patient selection
+outcome_var: [event_time,1_yrs_dfs,2_yrs_dfs,3_yrs_dfs,event_dfs] # outcomes that are evaluated and event indicator at the last position
+metrics: [c_index, AUC, AUC, AUC]
+
+category: survival
+task: survival_analysis
+endpoint: disease_free_survival
+best result: 0.659
+95%-CI: [0.532,0.787]
+
+# whether the model has an independent prediction task in the study and is included in the final evaluation. 
+included_model: True 
+
+
+information_preprocessing: # for further evaluation
+  software: PyRadiomics 
+  segmentation: tumor
+  dimension: 3D
+  resampling: 1mm-isotropic
+  image_normalisation: standardisation
+  binning_method: fbn
+  bins: 25
+  used_binning_method: null # only necessary if no binning method was mentioned in the paper and a standard configuration (e.g PyRadiomics default) was used
+  used_bins: null # same as used_binning_method
+  feature_families: [glszm]
+  filters: []
+  n_features: 1
+  feature_normalisation: null
+  robustness_test: multiple ROIs
+  variance_test: null
+  redundancy_test:  [Boruta]
+  model_hyperparameter: not needed
+
+reference_model: CoxRegression
+
+models: 
+  CoxRegression:
+    study_result: 0.659 # documented performance in the study
+    95%_CI: [0.532,0.787]
+    type: simple
+    class: sksurv.linear_model.CoxPHSurvivalAnalysis
+    params:
+      alpha: 0
+

@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1007/s12029-019-00291-0
+  observed_outcome: [response]
+  study_name: Li
+  test size: 0
+  test_type: none
+  training_size: 80
+  year: 2019
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: fixed_bin_number
+  dimension: 3D
+  feature_extraction_software: IBEX
+  feature_families: [stat, ih, morph, glcm, glrlm]
+  filters: [Laplacian of Gaussian]
+  image_normalisation: Standardization
+  image_rescaling: not mentioned
+  num_or_size_bins: 64
+  segmentation: [tumour]
+
+Models and results:
+  model_software: WEKA
+  models: [naiveBayes, BayesianNetwork, AdaBoost, LogitBoost,RandomForest]
+  evaluation_metric: AUC
+  best result: 0.851
+  95%-CI: []
+  signature_feature_families: [glcm]
+  signature_filters: [Laplacian of Gaussian]

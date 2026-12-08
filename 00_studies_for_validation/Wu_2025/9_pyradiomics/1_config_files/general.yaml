@@ -1,0 +1,29 @@
+General:
+  DOI: 10.1016/j.acra.2024.12.049
+  observed_outcome: [response]
+  study_name: Wu
+  test size: 367
+  test_type: external
+  training_size: 401
+  year: 2025
+
+Preprocessing and Features:
+  IBSI: non-compliant
+  binning: not mentioned
+  dimension: 3D
+  feature_extraction_software: PyRadiomics
+  feature_families: [stat, morph, glcm,gldm, glrlm, glszm, ngtdm]
+  filters: [LoG, wavelet]
+  image_normalisation: Standardization
+  image_rescaling: 1mm-isotropic
+  num_or_size_bins: not mentioned
+  segmentation: [tumour, tumour sub regions]
+
+Models and results:
+  model_software: scikit-learn
+  models: [LogisticRegression, SupportVectorMachine]
+  evaluation_metric: AUC
+  best result: 0.835
+  95%-CI: [0.767,0.889]
+  signature_feature_families: [stat, glcm, glrlm, glszm]
+  signature_filters: [LoG, wavelet]

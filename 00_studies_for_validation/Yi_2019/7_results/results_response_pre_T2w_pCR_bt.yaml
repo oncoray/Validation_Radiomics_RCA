@@ -1,0 +1,11 @@
+best_model: RandomForest
+metrics_score: 48.1
+models:
+  CombinedSVM:
+    AUC: 0.553
+    CI-95%:
+    - 0.373
+    - 0.718
+n_patients: 242
+positive_class_ratio: 0.14
+replicable_models: []
